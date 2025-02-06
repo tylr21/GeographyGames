@@ -30,15 +30,8 @@ public class App {
 
 
 
-    // EFFECTS: Runs the main menu returning one of: "G", "A", "V", "Q" (not case sensitive)
-    public String runMainMenu() {
-        return "";
-    }
 
-    // EFFECTS: Runs the game selector menu returning one of: "P", "S", "T", "G" (not case sensitive)
-    public String runGameSelector() {
-        return "";
-    }
+
 
 
 
@@ -66,5 +59,46 @@ public class App {
     // EFFECTS: Returns what is typed by the user
     public String getUserInput() {
         return "";
+    }
+
+
+
+    // ** Main Menu Methods **
+    // EFFECTS: Runs the main menu returning one of: "G", "A", "V", "Q" (not case sensitive)
+    public String runMainMenu() {
+        return "";
+    }
+
+    public void printMainMenu() {
+        System.out.println(
+            " ___________________________\n" +
+            "|        MAIN MENU          |\n" +
+            "|       ___________         |\n" +
+            "|    'G' - Select Game      |\n" +
+            "|    'A' - Add Country      |\n" +
+            "|    'V' - View Countries   |\n" +
+            "|    'Q' - Quit Program     |\n" +
+            "|___________________________|");
+    }
+
+
+
+    // ** Game Select Menu Methods ** 
+    // EFFECTS: Runs the game selector menu returning one of: "P", "S", "T", "G" (not case sensitive)
+    public String runGameSelector() {
+        return "";
+    }
+
+    public void printGameSelectorMenu() {
+        System.out.println(
+            " ________________________________________\n" +
+            "|               SELECT GAME              |\n" +
+            "|             ______________             |\n" +
+            "|        'P' - Higher/Lower Populations  |\n" +
+            "|        'L' - Higher/Lower Landmass     |\n" +
+            "|        'T' - Type Countries            |\n" +
+            "|        'G' - Guessing Game             |\n" +
+            "|        'R' - Return                    |\n" +
+            "|________________________________________|");
     }
 }
