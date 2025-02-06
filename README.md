@@ -22,3 +22,6 @@ In 10th grade, I was given a homework assignment in my history class to memorize
 
 ## User Stories
 - I want to be able to add a country object (name, abbreviation, continent, landmass, population) to the list of countries in the game
+- I want to be able to see all of the countries in a given continent
+- I want to be able to select which of the 4 games I want to play
+- I want to be able to select which of the continents to play the games with
