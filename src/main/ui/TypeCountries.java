@@ -1,17 +1,18 @@
-package ui.Games;
+package ui;
 
 import java.util.ArrayList;
 
 import model.Country;
 
-// Represents the higher/lower game with country size
-public class HigherLowerSize extends Game {
+// Represents the country typing game
+public class TypeCountries extends Game {
 
     // EFFECTS: Calls the runGame method
-    public HigherLowerSize(ArrayList<Country> countryList) {
+    public TypeCountries(ArrayList<Country> countryList) {
     }
 
-    // EFFECTS: Runs the higher/lower game with size
+
+    // EFFECTS: Runs the country typing game
     @Override
     public void runGame(ArrayList<Country> countryList) {
     }
@@ -20,5 +21,4 @@ public class HigherLowerSize extends Game {
     @Override
     public void introduceGame() {
     }
-    
 }

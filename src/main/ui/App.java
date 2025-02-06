@@ -22,7 +22,7 @@ public class App {
     public App() {
     }
 
-    // EFFECTS: Runs the entire app
+    // EFFECTS: Runs the app: displays games/menus and handles user interaction
     public void runApp() {
     }
 
@@ -48,7 +48,8 @@ public class App {
         return placeHolder;
     }
 
-    // REQUIRES: Strings in the ArrayList must be one of the continent names
+    // REQUIRES: Strings in the ArrayList must be one of the continent names:
+    //          ("Africa", "Asia", "Europe", "North America", "Oceania", "South America") 0
     // MODIFIES: this
     // EFFECTS: Combines and returns an ArrayList of the countries in the given continents
     public ArrayList<Country> makeGameCountryList(ArrayList<String> continentNames) {
@@ -57,10 +58,9 @@ public class App {
     }
 
 
-    // TODO 
-    // MODIFIES: Continent.countries
+    // MODIFIES: Continent
     // EFFECTS: Adds user inputted country to list of countries in given Continent object
-    public void addCountry() {
+    public void addCountry(Country country) {
     }
 
     // EFFECTS: Returns what is typed by the user

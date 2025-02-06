@@ -1,4 +1,4 @@
-package ui.Games;
+package ui;
 
 import java.util.ArrayList;
 

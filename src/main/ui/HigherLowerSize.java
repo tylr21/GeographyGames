@@ -1,17 +1,17 @@
-package ui.Games;
+package ui;
 
 import java.util.ArrayList;
 
 import model.Country;
 
-// Represents the higher/lower game with population
-public class HigherLowerPop extends Game {
+// Represents the higher/lower game with country size
+public class HigherLowerSize extends Game {
 
     // EFFECTS: Calls the runGame method
-    public HigherLowerPop(ArrayList<Country> countryList) {
+    public HigherLowerSize(ArrayList<Country> countryList) {
     }
 
-    // EFFECTS: Runs the higher/lower game with population
+    // EFFECTS: Runs the higher/lower game with size
     @Override
     public void runGame(ArrayList<Country> countryList) {
     }
@@ -21,6 +21,4 @@ public class HigherLowerPop extends Game {
     public void introduceGame() {
     }
     
-
-
 }

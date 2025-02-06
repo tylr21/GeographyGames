@@ -10,7 +10,7 @@ public abstract class Menu {
     // EFFECTS: Prints out the menu
     public abstract void printMenu();
 
-    // EFFECTS: Takes user to according menu based on the input
+    // EFFECTS: Continues to next phase based on the input
     public abstract void handleUserInput(String input);
 
     // EFFECTS: Returns the users input
