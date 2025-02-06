@@ -28,7 +28,11 @@ public class Country {
      *          this.size is set to size
      */
     public Country(String name, String countryCode, String continent, int population, int size) {
-
+        this.name = name;
+        this.countryCode = countryCode;
+        this.continent = continent;
+        this.population = population;
+        this.size = size; 
     }
 
 
@@ -36,22 +40,22 @@ public class Country {
     // The following methods are all getters. They return the field that follows "get" in their method name. 
 
     public String getName() {
-        return "";
+        return name;
     }
 
     public String getCountryCode() {
-        return "";
+        return countryCode;
     }
     
     public String getContinent() {
-        return "";
+        return continent;
     }
     
     public int getPopulation() {
-        return 0;
+        return population;
     }
 
     public int getSize() {
-        return 0;
+        return size;
     }
 }

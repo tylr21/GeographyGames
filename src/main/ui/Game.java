@@ -1,6 +1,6 @@
 package ui;
 
-import java.util.ArrayList;
+import java.util.*;
 
 import model.Country;
 
@@ -16,6 +16,12 @@ public abstract class Game {
 
     // EFFECTS: Returns what is typed by the user
     public String getUserInput() {
-        return "";
+        Scanner obj = new Scanner(System.in);
+        return obj.nextLine();
+    }
+
+    // EFFECTS: Randomizes the given ArrayList object
+    public void randomizeList(ArrayList<Country> list) {
+        Collections.shuffle(list);
     }
 }

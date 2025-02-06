@@ -9,10 +9,24 @@ public class Continent {
 
 
     /* 
-     * REQUIRES: continent is one of: "North America", "South America", "Europe", "Africa", "Asia", "Oceania", "empty"
+     * REQUIRES: continent is one of: "Africa", "Asia", "Europe", "North America", "Oceania", "South America", "empty"
      * EFFECTS: sets this.countries to the countries in the given continent
      */ 
     public Continent(String continent) {
+        this.countries = new ArrayList<>();
+        if (continent == "Africa") {
+            setUpAfrica();
+        } else if (continent == "Asia") {
+            setUpAsia();
+        } else if (continent == "Europe") {
+            setUpEurope();
+        } else if (continent == "North America") {
+            setUpNorthAmerica();
+        } else if (continent == "Oceania") {
+            setUpOceania();
+        } else if (continent == "South America") {
+            setUpSouthAmerica();
+        }
     }
 
 
@@ -46,6 +60,7 @@ public class Continent {
      * EFFECTS: adds the given country to this.countries
      */
     public void addCountry(Country country) {
+        countries.add(country);
     }
 
     
