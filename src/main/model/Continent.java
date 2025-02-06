@@ -9,7 +9,7 @@ public class Continent {
 
 
     /* 
-     * REQUIRES: continent is one of: "North America", "South America", "Europe", "Africa", "Asia", "Oceania"
+     * REQUIRES: continent is one of: "North America", "South America", "Europe", "Africa", "Asia", "Oceania", "empty"
      * EFFECTS: sets this.countries to the countries in the given continent
      */ 
     public Continent(String continent) {
@@ -39,8 +39,6 @@ public class Continent {
 
     public void setUpSouthAmerica() {
     }
-
-
 
 
     /*
