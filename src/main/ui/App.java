@@ -7,8 +7,6 @@ import model.Country;
 
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {
-
-    ArrayList<Country> countryList; 
     
     Continent africa = new Continent("Africa");
     Continent asia = new Continent("Asia");
@@ -24,6 +22,29 @@ public class App {
 
     // EFFECTS: Runs the app: displays games/menus and handles user interaction
     public void runApp() {
+
+        while (true) { // Loops until broken by Quit
+
+            String mmChoice = runMainMenu().toLowerCase();
+
+            if (mmChoice == "g") {  // Select game
+    
+                manageGameSelectorChoice(runGameSelector().toLowerCase());
+    
+            } else if (mmChoice == "A") { // Add country
+    
+                addCountry(getUserCountry());
+    
+            } else if (mmChoice == "V") { // View countries
+    
+                printCountries();
+    
+            } else if (mmChoice == "Q") { // Quit
+                System.exit(0);
+            }
+        }
+        
+
     }
 
 
@@ -32,8 +53,7 @@ public class App {
 
 
 
-
-
+    
 
     // EFFECTS: Gets input from user and returns an ArrayList of continent names
     public ArrayList<String> pickContinents() {
@@ -50,16 +70,25 @@ public class App {
         return placeHolder;
     }
 
+    // EFFECTS: Prints all countries and their fields
+    public void printCountries() {
+    }
+
+
+
+    // EFFECTS: Asks user questions and returns a country
+    public Country getUserCountry() {
+        Country placeHolder = new Country("a", "a", "a", 0, 0);
+        return placeHolder;
+    }
+
 
     // MODIFIES: Continent
     // EFFECTS: Adds user inputted country to list of countries in given Continent object
     public void addCountry(Country country) {
     }
 
-    // EFFECTS: Returns what is typed by the user
-    public String getUserInput() {
-        return "";
-    }
+
 
 
 
@@ -84,7 +113,7 @@ public class App {
 
 
     // ** Game Select Menu Methods ** 
-    // EFFECTS: Runs the game selector menu returning one of: "P", "S", "T", "G" (not case sensitive)
+    // EFFECTS: Runs the game selector menu returning one of: "P", "L", "T", "G", "R" (not case sensitive)
     public String runGameSelector() {
         return "";
     }
@@ -100,5 +129,28 @@ public class App {
             "|        'G' - Guessing Game             |\n" +
             "|        'R' - Return                    |\n" +
             "|________________________________________|");
+    }
+
+    // REQUIRES: c must be one of "P", "L", "T", "G", "R" (not case sensitive)
+    // EFFECTS: Runs a game according to the given string
+    public void manageGameSelectorChoice(String c) {
+        if (c == "p") {
+                
+        } else if (c == "l") {
+
+        } else if (c == "t") {
+            
+        } else if (c == "g") {
+
+        } else {
+            // Back to main menu, figure out how
+        }
+    }
+
+
+
+    // EFFECTS: Returns what is typed by the user
+    public String getUserInput() {
+        return "";
     }
 }

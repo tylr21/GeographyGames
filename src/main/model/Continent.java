@@ -13,7 +13,7 @@ public class Continent {
      * EFFECTS: sets this.countries to the countries in the given continent
      */ 
     public Continent(String continent) {
-        this.countries = new ArrayList<>();
+        this.countries = new ArrayList<Country>();
         if (continent == "Africa") {
             setUpAfrica();
         } else if (continent == "Asia") {

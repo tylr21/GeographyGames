@@ -34,6 +34,7 @@ public class TypeCountries extends Game {
             "|                         ___________________                               |" +
             "|  CONTROLS:                                                                |" +
             "|     - Q: Quit game                                                        |" +
+            "|     - E: Exit program                                                     |" +
             "|                                                                           |" +
             "_____________________________________________________________________________"
         );

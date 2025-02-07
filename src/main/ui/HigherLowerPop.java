@@ -32,7 +32,8 @@ public class HigherLowerPop extends Game {
             "|                                                                           |" +
             "|                         ___________________                               |" +
             "|  CONTROLS:                                                                |" +
-            "|     - Q: quit game                                                        |" +
+            "|     - Q: Quit game                                                        |" +
+            "|     - E: Exit program                                                     |" +
             "|                                                                           |" +
             "_____________________________________________________________________________"
         );
