@@ -19,6 +19,23 @@ public class HigherLowerSize extends Game {
     // EFFECTS: Prints the game rules and commands
     @Override
     public void introduceGame() {
+        System.out.println(
+            "____________________________________________________________________________" +
+            "|                         Higher/Lower - Size                               |" +
+            "|                          _________________                                |" +
+            "|                                                                           |" +
+            "|  RULES:                                                                   |" +
+            "|     - 2 countries will be provided, type the name or country code         |" +
+            "|       of the country you think is physically larger                       |" +
+            "|     - If you are correct, your score is incremented by 1                  |" +
+            "|     - If you are incorrect, the game ends                                 |" +
+            "|                                                                           |" +
+            "|                         ___________________                               |" +
+            "|  CONTROLS:                                                                |" +
+            "|     - Q: Quit game                                                        |" +
+            "|                                                                           |" +
+            "_____________________________________________________________________________"
+        );
     }
     
 }
