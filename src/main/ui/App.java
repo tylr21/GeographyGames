@@ -55,8 +55,48 @@ public class App {
 
     // EFFECTS: Gets input from user and returns an ArrayList of continent names
     public ArrayList<String> pickContinents() {
-        ArrayList<String> placeHolder = new ArrayList<String>();
-        return placeHolder;
+        ArrayList<String> continents = new ArrayList<String>();
+        System.out.println(
+                  " _______________________________________\n"
+                + "|          Select Continents            |\n"
+                + "|          _________________            |\n"
+                + "|                                       |\n"
+                + "|    0 - All Countries                  |\n"
+                + "|    1 - North America                  |\n"
+                + "|    2 - South America                  |\n"
+                + "|    3 - Europe                         |\n"
+                + "|    4 - Africa                         |\n"
+                + "|    5 - Asia                           |\n"
+                + "|    6 - Oceania                        |\n"
+                + "|                                       |\n"
+                + " --------------------------------------- ");
+        System.out.println("To select continents, type the numbers of the continents you want.");
+        System.out.println("Ex. For Europe and Africa, type 34");
+        System.out.println();
+        String numberInput = Integer.toString(getUserIntInput());
+
+        for (int i = 0; i < numberInput.length(); i++) {
+            char command = numberInput.charAt(i);
+
+            if (command == '0') {
+                continents.add("All");
+                return continents;
+            } else if (command == '1' && !continents.contains("North America")) {
+                continents.add("North America");
+            } else if (command == '2' && !continents.contains("South America")) {
+                continents.add("South America");
+            } else if (command == '3' && !continents.contains("Europe")) {
+                continents.add("Europe");
+            } else if (command == '4' && !continents.contains("Africa")) {
+                continents.add("Africa");
+            } else if (command == '5' && !continents.contains("Asia")) {
+                continents.add("Asia");
+            } else if (command == '6' && !continents.contains("Oceania")) {
+                continents.add("Oceania");
+            }
+        }
+        
+        return continents;
     }
 
     // REQUIRES: Strings in the ArrayList must be one of the continent names:
@@ -64,25 +104,29 @@ public class App {
     // MODIFIES: this
     // EFFECTS: Combines and returns an ArrayList of the countries in the given continents
     public ArrayList<Country> makeGameCountryList(ArrayList<String> continentNames) {
-        ArrayList<Country> countryList = new ArrayList<Country>();
 
+        if (continentNames.contains("All")) {
+            return getAllCountries();
+        }
+
+        ArrayList<Country> countryList = new ArrayList<Country>();
+        
         for (String continent : continentNames) {
-            if (continent.equals("africa")) {
+            if (continent.equals("Africa")) {
                 countryList.addAll(africa.getCountries());
-            } else if (continent.equals("asia")) {
+            } else if (continent.equals("Asia")) {
                 countryList.addAll(asia.getCountries());
-            } else if (continent.equals("europe")) {
+            } else if (continent.equals("Europe")) {
                 countryList.addAll(europe.getCountries());
-            } else if (continent.equals("north america")) {
+            } else if (continent.equals("North america")) {
                 countryList.addAll(northAmerica.getCountries());
-            } else if (continent.equals("oceania")) {
+            } else if (continent.equals("Oceania")) {
                 countryList.addAll(oceania.getCountries());
-            } else if (continent.equals("south america")) {
+            } else if (continent.equals("South america")) {
                 countryList.addAll(southAmerica.getCountries());
             }
         }
 
-        
         return countryList;
     }
 
@@ -233,7 +277,6 @@ public class App {
             if (validCommands.contains(userCommand)) {
                 return userCommand;
             } 
-
             System.out.println("Invalid command, please try again.");
         }
     }
