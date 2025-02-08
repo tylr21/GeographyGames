@@ -5,8 +5,6 @@ import java.util.*;
 import model.Continent;
 import model.Country;
 
-import org.apache.commons.lang3.text.WordUtils;
-
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {
     
@@ -148,6 +146,7 @@ public class App {
             continent = getUserInput();
 
             if (continentNames.contains(continent.toLowerCase())) {
+                continent = capitalizeContinent(continent);
                 break;
             } else {
                 System.out.println("Invalid continent name. Please try again.");
@@ -174,24 +173,45 @@ public class App {
         }
     }
 
+    // REQUIRES: c is one of: ("africa", "asia", "europe", "north america", "oceania", "south america")
+    //           not case sensitive
+    // EFFECTS: Returns currect capitalization of the continent
+    public String capitalizeContinent(String c) {
+
+        c = c.toLowerCase();
+
+        if (c.equals("africa")) {
+            return "Africa";
+        } else if (c.equals("asia")) {
+            return "Asia";
+        } else if (c.equals("europe")) {
+            return "Europe";
+        } else if (c.equals("north america")) {
+            return "North America";
+        } else if (c.equals("oceania")) {
+            return "Oceania";
+        } else {
+            return "South America";
+        }
+    }
 
 
     // MODIFIES: Continent
     // EFFECTS: Adds user inputted country to list of countries in given Continent object
     public void addCountry(Country country) {
-        String continent = country.getContinent().toLowerCase();
+        String continent = country.getContinent();
 
-        if (continent.equals("africa")) {
+        if (continent.equals("Africa")) {
             africa.addCountry(country);
-        } else if (continent.equals("asia")) {
+        } else if (continent.equals("Asia")) {
             asia.addCountry(country);
-        } else if (continent.equals("europe")) {
+        } else if (continent.equals("Europe")) {
             europe.addCountry(country);
-        } else if (continent.equals("north america")) {
+        } else if (continent.equals("North America")) {
             northAmerica.addCountry(country);
-        } else if (continent.equals("oceania")) {
+        } else if (continent.equals("Oceania")) {
             oceania.addCountry(country);
-        } else if (continent.equals("south america")) {
+        } else if (continent.equals("South America")) {
             southAmerica.addCountry(country);
         }
     }
@@ -295,7 +315,7 @@ public class App {
             if (padding % 2 == 0) {
                 return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2);
             } else {
-                return padChar.repeat(padding / 2 + 1) + s + padChar.repeat(padding / 2);
+                return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
             }
         }
     }
