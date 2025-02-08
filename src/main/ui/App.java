@@ -5,6 +5,8 @@ import java.util.*;
 import model.Continent;
 import model.Country;
 
+import org.apache.commons.lang3.text.WordUtils;
+
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {
     
@@ -26,7 +28,7 @@ public class App {
 
         while (true) { // Loops until broken by Quit
 
-            String mmChoice = runMainMenu().toLowerCase();
+            String mmChoice = runMainMenu();
 
             if (mmChoice.equals("g")) {  // Select game
     
@@ -36,14 +38,14 @@ public class App {
     
                 addCountry(getUserCountry());
                 System.out.println("");
-                System.out.print("Type anything to contine: ");
+                System.out.print("Type anything to contine to main menu: ");
                 getUserInput();
     
             } else if (mmChoice.equals("v")) { // View countries
     
                 printCountries();
                 System.out.println("");
-                System.out.print("Type anything to contine: ");
+                System.out.print("Type anything to contine to main menu: ");
                 getUserInput();
     
             } else if (mmChoice.equals("q")) { // Quit
@@ -134,7 +136,7 @@ public class App {
         String name = getUserInput();
 
         System.out.print("Country Code: ");
-        String countryCode = getUserInput();
+        String countryCode = getUserInput().toUpperCase();
 
 
         String continent; 
@@ -153,14 +155,25 @@ public class App {
         }
 
         System.out.print("Population: ");
-        int population = Integer.parseInt(getUserInput());
-
-        System.out.print("Size (Km^2): ");
-        int size = Integer.parseInt(getUserInput());
+        int population = getUserIntInput();
         
-        Country userCountry = new Country(name, countryCode, continent, population, size);
-        return userCountry;
+        System.out.print("Size (Km^2): ");
+        int size = getUserIntInput();
+        
+        return new Country(name, countryCode, continent, population, size);
     }
+
+    // EFFECTS: Returns an integer string from the user
+    public int getUserIntInput() {
+        while (true) {
+            String numString = getUserInput();
+            if (isInteger(numString)) {
+                return Integer.parseInt(numString);
+            }
+            System.out.print("Not a number, please try again: ");
+        }
+    }
+
 
 
     // MODIFIES: Continent
@@ -186,10 +199,23 @@ public class App {
 
 
     // ** Main Menu Methods **
-    // EFFECTS: Runs the main menu returning one of: "G", "A", "V", "Q" (not case sensitive)
+    // EFFECTS: Runs the main menu returning one of: "g", "a", "v", "q"
     public String runMainMenu() {
-        System.out.print("man u: ");
-        return getUserInput();
+        ArrayList<String> validCommands = new ArrayList<String>();
+        Collections.addAll(validCommands, "g", "a", "v", "q");
+        
+        while (true) {
+            printMainMenu();
+            System.out.println();
+            System.out.print("Enter Command: ");
+            String userCommand = getUserInput().toLowerCase();
+
+            if (validCommands.contains(userCommand)) {
+                return userCommand;
+            } 
+
+            System.out.println("Invalid command, please try again.");
+        }
     }
 
     public void printMainMenu() {
@@ -236,8 +262,6 @@ public class App {
             new TypeCountries(makeGameCountryList(pickContinents()));
         } else if (c == "g") {
             new GuessCountry(makeGameCountryList(pickContinents()));
-        } else {
-            // Back to main menu, figure out how
         }
     }
 
@@ -247,6 +271,17 @@ public class App {
         Scanner s = new Scanner(System.in);
         return s.nextLine();
     }
+
+    // EFFECTS: Checks if a given string contains only numbers
+    public Boolean isInteger(String intString) {
+        try {
+            Integer.parseInt(intString);
+            return true;
+        } catch (Exception e) {
+            return false; 
+        }
+    }
+
 
     // Returns the given string centered between spaces to fill up totalSpace
     public String centerPad(String s, int totalSpace) {
