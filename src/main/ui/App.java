@@ -255,7 +255,21 @@ public class App {
     // ** Game Select Menu Methods ** 
     // EFFECTS: Runs the game selector menu returning one of: "P", "L", "T", "G", "R" (not case sensitive)
     public String runGameSelector() {
-        return "";
+        ArrayList<String> validCommands = new ArrayList<String>();
+        Collections.addAll(validCommands, "p", "l", "t", "g", "r");
+        
+        while (true) {
+            printGameSelectorMenu();
+            System.out.println();
+            System.out.print("Enter Command: ");
+            String userCommand = getUserInput().toLowerCase();
+
+            if (validCommands.contains(userCommand)) {
+                return userCommand;
+            } 
+
+            System.out.println("Invalid command, please try again.");
+        }
     }
 
     public void printGameSelectorMenu() {
@@ -271,16 +285,16 @@ public class App {
                 + "|________________________________________|");
     }
 
-    // REQUIRES: c must be one of "P", "L", "T", "G", "R" (not case sensitive)
+    // REQUIRES: c must be one of "p", "l", "t", "g", "r"
     // EFFECTS: Runs a game according to the given string
     public void manageGameSelectorChoice(String c) {
-        if (c == "p") {
+        if (c.equals("p")) {
             new HigherLowerPop(makeGameCountryList(pickContinents()));
-        } else if (c == "l") {
+        } else if (c.equals("l")) {
             new HigherLowerSize(makeGameCountryList(pickContinents()));
-        } else if (c == "t") {
+        } else if (c.equals("t")) {
             new TypeCountries(makeGameCountryList(pickContinents()));
-        } else if (c == "g") {
+        } else if (c.equals("g")) {
             new GuessCountry(makeGameCountryList(pickContinents()));
         }
     }
