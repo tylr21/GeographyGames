@@ -28,31 +28,27 @@ public class App {
 
             String mmChoice = runMainMenu().toLowerCase();
 
-            if (mmChoice == "g") {  // Select game
+            if (mmChoice.equals("g")) {  // Select game
     
                 manageGameSelectorChoice(runGameSelector().toLowerCase());
     
-            } else if (mmChoice == "A") { // Add country
+            } else if (mmChoice.equals("a")) { // Add country
     
                 addCountry(getUserCountry());
     
-            } else if (mmChoice == "V") { // View countries
+            } else if (mmChoice.equals("v")) { // View countries
     
                 printCountries();
+                System.out.println("");
+                System.out.print("Type anything to contine: ");
+                getUserInput();
     
-            } else if (mmChoice == "Q") { // Quit
+            } else if (mmChoice.equals("q")) { // Quit
                 System.exit(0);
             }
         }
     }
 
-
-
-
-
-
-
-    
 
     // EFFECTS: Gets input from user and returns an ArrayList of continent names
     public ArrayList<String> pickContinents() {
@@ -65,12 +61,58 @@ public class App {
     // MODIFIES: this
     // EFFECTS: Combines and returns an ArrayList of the countries in the given continents
     public ArrayList<Country> makeGameCountryList(ArrayList<String> continentNames) {
-        ArrayList<Country> placeHolder = new ArrayList<Country>();
-        return placeHolder;
+        ArrayList<Country> countryList = new ArrayList<Country>();
+
+        for (String continent : continentNames) {
+            if (continent.equals("africa")) {
+                countryList.addAll(africa.getCountries());
+            } else if (continent.equals("asia")) {
+                countryList.addAll(asia.getCountries());
+            } else if (continent.equals("europe")) {
+                countryList.addAll(europe.getCountries());
+            } else if (continent.equals("north america")) {
+                countryList.addAll(northAmerica.getCountries());
+            } else if (continent.equals("oceania")) {
+                countryList.addAll(oceania.getCountries());
+            } else if (continent.equals("south america")) {
+                countryList.addAll(southAmerica.getCountries());
+            }
+        }
+
+        
+        return countryList;
     }
 
     // EFFECTS: Prints all countries and their fields
     public void printCountries() {
+        ArrayList<Country> allCountries = getAllCountries();
+        
+        System.out.println(
+                centerPad("Name", 23) + "|"
+                + centerPad("Continent", 20) + "|"
+                + centerPad("Country Code", 20) + "|"
+                + centerPad("Population", 20) + "|"
+                + centerPad("Size", 20) + "|"
+        );
+        
+        String separator = "-";
+        System.out.println(separator.repeat(108));
+        int i = 1;
+        for (Country country : allCountries) {
+            System.out.println(
+                    i + ". "
+                    + centerPad(country.getName(), 20) 
+                    + "|" + centerPad(country.getContinent(), 20)
+                    + "|" + centerPad(country.getCountryCode(), 20) 
+                    + "|" + centerPad(Integer.toString(country.getPopulation()), 20) 
+                    + "|" + centerPad(Integer.toString(country.getSize()), 20) + "|"); 
+
+            i++;
+        }
+    }
+
+    // EFFECTS: Makes an ArrayList with every country from every continent
+    public ArrayList<Country> getAllCountries() {
         ArrayList<Country> allCountries = new ArrayList<Country>();
         allCountries.addAll(africa.getCountries());
         allCountries.addAll(asia.getCountries());
@@ -79,32 +121,8 @@ public class App {
         allCountries.addAll(oceania.getCountries());
         allCountries.addAll(southAmerica.getCountries());
 
-        int i = 1;
-
-        System.out.println(
-            centerPad("Name", 23) + "|" +
-            centerPad("Continent", 20) + "|" +
-            centerPad("Country Code", 20) + "|" +
-            centerPad("Population", 20) + "|" +
-            centerPad("Size", 20) + "|"
-        );
-        
-        String separator = "-";
-        System.out.println(separator.repeat(108)); 
-
-        for (Country country : allCountries) {
-            System.out.println(
-                i + ". " + 
-                centerPad(country.getName(), 20) + 
-                "|" + centerPad(country.getContinent(), 20) +
-                "|" + centerPad(country.getCountryCode(), 20) + 
-                "|" + centerPad(Integer.toString(country.getPopulation()), 20) + 
-                "|" + centerPad(Integer.toString(country.getSize()), 20) + "|"); 
-
-                i++;
-        }
+        return allCountries;
     }
-
 
 
     // EFFECTS: Asks user questions and returns a country
@@ -117,19 +135,19 @@ public class App {
     // MODIFIES: Continent
     // EFFECTS: Adds user inputted country to list of countries in given Continent object
     public void addCountry(Country country) {
-        String continent = country.getContinent();
+        String continent = country.getContinent().toLowerCase();
 
-        if (continent == "Africa") {
+        if (continent == "africa") {
             africa.addCountry(country);
-        } else if (continent == "Asia") {
+        } else if (continent == "asia") {
             asia.addCountry(country);
-        } else if (continent == "Europe") {
+        } else if (continent == "europe") {
             europe.addCountry(country);
-        } else if (continent == "North America") {
+        } else if (continent == "north America") {
             northAmerica.addCountry(country);
-        } else if (continent == "Oceania") {
+        } else if (continent == "oceania") {
             oceania.addCountry(country);
-        } else if (continent == "South America") {
+        } else if (continent == "south america") {
             southAmerica.addCountry(country);
         }
     }
@@ -141,19 +159,19 @@ public class App {
     // ** Main Menu Methods **
     // EFFECTS: Runs the main menu returning one of: "G", "A", "V", "Q" (not case sensitive)
     public String runMainMenu() {
-        return "";
+        return "V";
     }
 
     public void printMainMenu() {
         System.out.println(
-            " ___________________________\n" +
-            "|        MAIN MENU          |\n" +
-            "|       ___________         |\n" +
-            "|    'G' - Select Game      |\n" +
-            "|    'A' - Add Country      |\n" +
-            "|    'V' - View Countries   |\n" +
-            "|    'Q' - Quit Program     |\n" +
-            "|___________________________|");
+                  " ___________________________\n"
+                + "|        MAIN MENU          |\n"
+                + "|       ___________         |\n"
+                + "|    'G' - Select Game      |\n"
+                + "|    'A' - Add Country      |\n"
+                + "|    'V' - View Countries   |\n"
+                + "|    'Q' - Quit Program     |\n"
+                + "|___________________________|");
     }
 
 
@@ -166,15 +184,15 @@ public class App {
 
     public void printGameSelectorMenu() {
         System.out.println(
-            " ________________________________________\n" +
-            "|               SELECT GAME              |\n" +
-            "|             ______________             |\n" +
-            "|        'P' - Higher/Lower Populations  |\n" +
-            "|        'L' - Higher/Lower Landmass     |\n" +
-            "|        'T' - Type Countries            |\n" +
-            "|        'G' - Guessing Game             |\n" +
-            "|        'R' - Return                    |\n" +
-            "|________________________________________|");
+                  " ________________________________________\n"
+                + "|               SELECT GAME              |\n"
+                + "|             ______________             |\n"
+                + "|        'P' - Higher/Lower Populations  |\n"
+                + "|        'L' - Higher/Lower Landmass     |\n"
+                + "|        'T' - Type Countries            |\n"
+                + "|        'G' - Guessing Game             |\n"
+                + "|        'R' - Return                    |\n"
+                + "|________________________________________|");
     }
 
     // REQUIRES: c must be one of "P", "L", "T", "G", "R" (not case sensitive)
@@ -215,6 +233,5 @@ public class App {
                 return padChar.repeat(padding / 2 + 1) + s + padChar.repeat(padding / 2);
             }
         }
-
-   }
+    }
 }
