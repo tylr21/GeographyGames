@@ -35,6 +35,9 @@ public class App {
             } else if (mmChoice.equals("a")) { // Add country
     
                 addCountry(getUserCountry());
+                System.out.println("");
+                System.out.print("Type anything to contine: ");
+                getUserInput();
     
             } else if (mmChoice.equals("v")) { // View countries
     
@@ -127,8 +130,36 @@ public class App {
 
     // EFFECTS: Asks user questions and returns a country
     public Country getUserCountry() {
-        Country placeHolder = new Country("a", "a", "a", 0, 0);
-        return placeHolder;
+        System.out.print("Country Name: ");
+        String name = getUserInput();
+
+        System.out.print("Country Code: ");
+        String countryCode = getUserInput();
+
+
+        String continent; 
+        while (true) {
+            ArrayList<String> continentNames = new ArrayList<String>();
+            Collections.addAll(continentNames, "africa", "asia", "europe", "north america","oceania","south america");
+
+            System.out.print("Continent: ");
+            continent = getUserInput();
+
+            if (continentNames.contains(continent.toLowerCase())) {
+                break;
+            } else {
+                System.out.println("Invalid continent name. Please try again.");
+            }
+        }
+
+        System.out.print("Population: ");
+        int population = Integer.parseInt(getUserInput());
+
+        System.out.print("Size (Km^2): ");
+        int size = Integer.parseInt(getUserInput());
+        
+        Country userCountry = new Country(name, countryCode, continent, population, size);
+        return userCountry;
     }
 
 
@@ -137,29 +168,28 @@ public class App {
     public void addCountry(Country country) {
         String continent = country.getContinent().toLowerCase();
 
-        if (continent == "africa") {
+        if (continent.equals("africa")) {
             africa.addCountry(country);
-        } else if (continent == "asia") {
+        } else if (continent.equals("asia")) {
             asia.addCountry(country);
-        } else if (continent == "europe") {
+        } else if (continent.equals("europe")) {
             europe.addCountry(country);
-        } else if (continent == "north America") {
+        } else if (continent.equals("north america")) {
             northAmerica.addCountry(country);
-        } else if (continent == "oceania") {
+        } else if (continent.equals("oceania")) {
             oceania.addCountry(country);
-        } else if (continent == "south america") {
+        } else if (continent.equals("south america")) {
             southAmerica.addCountry(country);
         }
     }
 
 
 
-
-
     // ** Main Menu Methods **
     // EFFECTS: Runs the main menu returning one of: "G", "A", "V", "Q" (not case sensitive)
     public String runMainMenu() {
-        return "V";
+        System.out.print("man u: ");
+        return getUserInput();
     }
 
     public void printMainMenu() {
