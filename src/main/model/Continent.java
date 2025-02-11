@@ -58,6 +58,8 @@ public class Continent {
                 }    
             }
 
+            reader.close();
+
         } catch (Exception e) {
             e.printStackTrace();
         }

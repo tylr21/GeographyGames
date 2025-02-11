@@ -106,7 +106,10 @@ public class App {
     public ArrayList<Country> makeGameCountryList(ArrayList<String> continentNames) {
 
         if (continentNames.contains("All")) {
-            return getAllCountries();
+            ArrayList<Country> ac = new ArrayList<Country>();
+            ac = getAllCountries();
+            Collections.shuffle(ac);
+            return ac;
         }
 
         ArrayList<Country> countryList = new ArrayList<Country>();
@@ -118,15 +121,16 @@ public class App {
                 countryList.addAll(asia.getCountries());
             } else if (continent.equals("Europe")) {
                 countryList.addAll(europe.getCountries());
-            } else if (continent.equals("North america")) {
+            } else if (continent.equals("North America")) {
                 countryList.addAll(northAmerica.getCountries());
             } else if (continent.equals("Oceania")) {
                 countryList.addAll(oceania.getCountries());
-            } else if (continent.equals("South america")) {
+            } else if (continent.equals("South America")) {
                 countryList.addAll(southAmerica.getCountries());
             }
         }
 
+        Collections.shuffle(countryList);
         return countryList;
     }
 
@@ -135,7 +139,8 @@ public class App {
         ArrayList<Country> allCountries = getAllCountries();
         
         System.out.println(
-                centerPad("Name", 23) + "|"
+                "|    "
+                + centerPad("Name", 29) + "|"
                 + centerPad("Continent", 20) + "|"
                 + centerPad("Country Code", 20) + "|"
                 + centerPad("Population", 20) + "|"
@@ -143,12 +148,13 @@ public class App {
         );
         
         String separator = "-";
-        System.out.println(separator.repeat(108));
+        System.out.println(separator.repeat(119));
         int i = 1;
         for (Country country : allCountries) {
+            String numString = Integer.toString(i) + ".";
             System.out.println(
-                    i + ". "
-                    + centerPad(country.getName(), 20) 
+                    centerPad(numString, 4)
+                    + centerPad(country.getName(), 30) 
                     + "|" + centerPad(country.getContinent(), 20)
                     + "|" + centerPad(country.getCountryCode(), 20) 
                     + "|" + centerPad(Integer.toString(country.getPopulation()), 20) 
