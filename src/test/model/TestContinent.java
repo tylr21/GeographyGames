@@ -4,71 +4,50 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TestContinent {
     
-    Continent emptyContinent;
-
-    @BeforeEach
-    void runBefore() {
-        emptyContinent = new Continent("empty");
-    }
-
     @Test
     void testConstructor() {
-        // "Africa"
-        Continent africa = new Continent("Africa"); // Calling setUpAfrica through constructor
-        Continent africa2 = new Continent("empty"); // Empty continent with the setUp method called on it
-        africa2.setUpAfrica();
-
-        assertEquals(africa2.getCountries(), africa.getCountries());
-
-
-        // "Asia"
-        Continent asia = new Continent("Asia");
-        Continent asia2 = new Continent("empty");
-        asia2.setUpAsia();
-        
-        assertEquals(asia2.getCountries(), asia.getCountries());
-
-        
-        // "Europe"
-        Continent europe = new Continent("Europe");
-        Continent europe2 = new Continent("empty");
-        europe2.setUpEurope();
-        
-        assertEquals(europe2.getCountries(), europe.getCountries());
-        
-        
-        // "North America"
-        Continent northAmerica = new Continent("North America");
-        Continent northAmerica2 = new Continent("empty");
-        northAmerica2.setUpNorthAmerica();
-        
-        assertEquals(northAmerica2.getCountries(), northAmerica.getCountries());
-        
-        
-        // "Oceania"
-        Continent oceania = new Continent("Oceania");
-        Continent oceania2 = new Continent("empty");
-        oceania2.setUpOceania();
-        
-        assertEquals(oceania2.getCountries(), oceania.getCountries());
-
-
-        // "South America"
+       
         Continent southAmerica = new Continent("South America");
-        Continent southAmerica2 = new Continent("empty");
-        southAmerica2.setUpSouthAmerica();
-        
-        assertEquals(southAmerica2.getCountries(), southAmerica.getCountries());
+
+        ArrayList<Country> southAmericaList = new ArrayList<Country>();
+        southAmericaList.add(new Country("Argentina", "AR", "South America", 45696159, 2736690));
+        southAmericaList.add(new Country("Bolivia", "BO", "South America", 12413315, 1083300));
+        southAmericaList.add(new Country("Brazil", "BR", "South America", 211998573, 8358140));
+        southAmericaList.add(new Country("Chile", "CL", "South America", 19764771, 743532));
+        southAmericaList.add(new Country("Colombia", "CO", "South America", 52886363, 1109500));
+        southAmericaList.add(new Country("Ecuador", "EC", "South America", 18135478, 248360));
+        southAmericaList.add(new Country("Guyana", "GY", "South America", 831087, 196850));
+        southAmericaList.add(new Country("Paraguay", "PY", "South America", 6929153, 397300));
+        southAmericaList.add(new Country("Peru", "PE", "South America", 34217848, 1280000));
+        southAmericaList.add(new Country("Suriname", "SR", "South America", 634431, 156000));
+        southAmericaList.add(new Country("Uruguay", "UY", "South America", 3386588, 175020));
+        southAmericaList.add(new Country("Venezuela", "VE", "South America", 28405543, 882050));
+
+        for (int i = 0; i < southAmericaList.size(); i++) {
+
+            Country c1 = southAmerica.getCountries().get(i);
+            Country c2 = southAmericaList.get(i);
+
+
+            if (!(c1.getName().equals(c2.getName()) && 
+                  c1.getCountryCode().equals(c2.getCountryCode()) &&
+                  c1.getContinent().equals(c2.getContinent())) &&
+                  c1.getPopulation() == c2.getPopulation() && 
+                  c1.getSize() == c2.getSize()) {
+                fail();
+            }
+        }
     }
 
 
     @Test
     void testAddCountry() {
+        Continent emptyContinent = new Continent("empty");
+
         ArrayList<Country> testList = new ArrayList<Country>();
         Country randomCountry = new Country("test", "TE", "Antarctica", 0, 0);
         

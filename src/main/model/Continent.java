@@ -1,5 +1,6 @@
 package model;
 
+import java.io.*;
 import java.util.*;
 
 
@@ -14,47 +15,17 @@ public class Continent {
      */ 
     public Continent(String continent) {
         this.countries = new ArrayList<Country>();
-        if (continent == "Africa") {
-            setUpAfrica();
-        } else if (continent == "Asia") {
-            setUpAsia();
-        } else if (continent == "Europe") {
-            setUpEurope();
-        } else if (continent == "North America") {
-            setUpNorthAmerica();
-        } else if (continent == "Oceania") {
-            setUpOceania();
-        } else if (continent == "South America") {
-            setUpSouthAmerica();
-        }
+        setCountries(continent);
     }
 
-
-    /* The following 6 methods do the same task but with different countries, so their specifications are all the same:
-     * 
-     * MODIFIES: this
-     * EFFECTS: Adds the countries in the given continent to this.countries
-     * 
+    /*
+     * EFFECTS: returns this.countries
      */
-    public void setUpAfrica() {
+    public ArrayList<Country> getCountries() {
+        return countries;
     }
 
-    public void setUpAsia() {
-    }
-
-    public void setUpEurope() {
-    }
-
-    public void setUpNorthAmerica() {
-    }
-
-    public void setUpOceania() {
-    }
-
-    public void setUpSouthAmerica() {
-    }
-
-
+    
     /*
      * MODIFIES: this
      * EFFECTS: adds the given country to this.countries
@@ -63,11 +34,34 @@ public class Continent {
         countries.add(country);
     }
 
-    
-    /*
-     * EFFECTS: returns this.countries
-     */
-    public ArrayList<Country> getCountries() {
-        return countries;
+
+    // REQUIRES: continent is one of the 6 continents with countries
+    // MODIFIES: this
+    // EFFECTS: Given a continent, adds all of the countries in that continent to this.countries
+    public void setCountries(String continent) {
+        String filePath = "src\\main\\model\\CountryList.csv";
+        String l = "";
+        Country c;
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(filePath));
+
+            while ((l = reader.readLine()) != null) {
+                String[] countryFields = l.split(",");
+                
+                if (countryFields[2].equals(continent)) {
+                    c = new Country(countryFields[0], countryFields[1], countryFields[2], 
+                    Integer.parseInt(countryFields[3]), Integer.parseInt(countryFields[4]));
+
+
+                    this.countries.add(c);
+                }    
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
     }
 }
