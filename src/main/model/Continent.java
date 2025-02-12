@@ -34,6 +34,10 @@ public class Continent {
         countries.add(country);
     }
 
+    public void removeCountry(Country country) {
+        countries.remove(country);
+    }
+
 
     // REQUIRES: continent is one of the 6 continents with countries
     // MODIFIES: this

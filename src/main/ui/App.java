@@ -39,6 +39,8 @@ public class App {
                 System.out.print("Type anything to contine to main menu: ");
                 getUserInput();
     
+            } else if (mmChoice.equals("r")) { // Remove country
+                removeCountry();
             } else if (mmChoice.equals("v")) { // View countries
     
                 printCountries();
@@ -105,15 +107,14 @@ public class App {
     // EFFECTS: Combines and returns an ArrayList of the countries in the given continents
     public ArrayList<Country> makeGameCountryList(ArrayList<String> continentNames) {
 
+        ArrayList<Country> countryList = new ArrayList<Country>();
+
         if (continentNames.contains("All")) {
-            ArrayList<Country> ac = new ArrayList<Country>();
-            ac = getAllCountries();
-            Collections.shuffle(ac);
-            return ac;
+            countryList = getAllCountries();
+            Collections.shuffle(countryList);
+            return countryList;
         }
 
-        ArrayList<Country> countryList = new ArrayList<Country>();
-        
         for (String continent : continentNames) {
             if (continent.equals("Africa")) {
                 countryList.addAll(africa.getCountries());
@@ -135,7 +136,7 @@ public class App {
     }
 
 
-        // ----------** Add Country Methods **----------
+        // ----------** Add/Remove Country Methods **----------
     // EFFECTS: Asks user questions and returns a country
     public Country getUserCountry() {
         System.out.print("Country Name: ");
@@ -214,12 +215,68 @@ public class App {
     }
 
 
+    // MODIFIES: Continent
+    // EFFECTS: Removes user inputted country from list of countries
+    public void removeCountry() {
+        String continent = "";
+        Country country = null;
+        String removeCountry = "";
+        
+        System.out.println("What is the name of the country you would like to remove?");
+
+        while (!removeCountry.equals("r")) {
+            String removedCountry = getUserInput().toLowerCase();
+
+            for (Country c : getAllCountries()) {
+                if (removedCountry.equals(c.getName().toLowerCase())) {
+                    continent = c.getContinent();
+                    country = c;
+                    break;
+                }
+            }
+
+
+            if (continent.equals("")) {
+                System.out.println("Invalid country, Please try again. (or press R to return to Main Menu)");
+            } else {
+                break;
+            }
+            
+        }
+
+        removeFromContinent(continent, country);
+    }
+
+    // MODIFIES: Continent
+    // EFFECTS: Removes country from continent.countries
+    public void removeFromContinent(String continent, Country country) {
+        if (continent.equals("Africa")) {
+            africa.removeCountry(country);
+        } else if (continent.equals("Asia")) {
+            asia.removeCountry(country);
+        } else if (continent.equals("Europe")) {
+            europe.removeCountry(country);
+        } else if (continent.equals("North America")) {
+            northAmerica.removeCountry(country);
+        } else if (continent.equals("Oceania")) {
+            oceania.removeCountry(country);
+        } else if (continent.equals("South America")) {
+            southAmerica.removeCountry(country);
+        }
+
+        if (!continent.equals("")) {
+            System.out.println("Removed!");
+        }
+    }
+
+
+
 
     // ----------** Main Menu Methods **----------
-    // EFFECTS: Runs the main menu returning one of: "g", "a", "v", "e"
+    // EFFECTS: Runs the main menu returning one of: "g", "a", "r", "v", "e"
     public String runMainMenu() {
         ArrayList<String> validCommands = new ArrayList<String>();
-        Collections.addAll(validCommands, "g", "a", "v", "e");
+        Collections.addAll(validCommands, "g", "a", "r", "v", "e");
         
         while (true) {
             printMainMenu();
@@ -241,6 +298,7 @@ public class App {
                 + "|       ___________         |\n"
                 + "|    'G' - Select Game      |\n"
                 + "|    'A' - Add Country      |\n"
+                + "|    'R' - Remove Country   |\n"
                 + "|    'V' - View Countries   |\n"
                 + "|    'E' - Exit Program     |\n"
                 + "|___________________________|");
@@ -249,7 +307,7 @@ public class App {
 
 
     // ----------** Game Select Menu Methods **----------
-    // EFFECTS: Runs the game selector menu returning one of: "P", "L", "T", "G", "R" (not case sensitive)
+    // EFFECTS: Runs the game selector menu returning one of: "p", "l", "t", "g", "r"
     public String runGameSelector() {
         ArrayList<String> validCommands = new ArrayList<String>();
         Collections.addAll(validCommands, "p", "l", "t", "g", "r");
@@ -277,7 +335,7 @@ public class App {
                 + "|        'L' - Higher/Lower Landmass     |\n"
                 + "|        'T' - Type Countries            |\n"
                 + "|        'G' - Guessing Game             |\n"
-                + "|        'R' - Return                    |\n"
+                + "|        'R' - Return to Main Menu       |\n"
                 + "|________________________________________|");
     }
 
