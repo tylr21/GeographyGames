@@ -46,13 +46,13 @@ public class App {
                 System.out.print("Type anything to contine to main menu: ");
                 getUserInput();
     
-            } else if (mmChoice.equals("q")) { // Quit
+            } else if (mmChoice.equals("e")) { // Quit
                 System.exit(0);
             }
         }
     }
 
-
+    // -----** Game Setup Methods **-----
     // EFFECTS: Gets input from user and returns an ArrayList of continent names
     public ArrayList<String> pickContinents() {
         ArrayList<String> continents = new ArrayList<String>();
@@ -134,50 +134,8 @@ public class App {
         return countryList;
     }
 
-    // EFFECTS: Prints all countries and their fields
-    public void printCountries() {
-        ArrayList<Country> allCountries = getAllCountries();
-        
-        System.out.println(
-                "|    "
-                + centerPad("Name", 29) + "|"
-                + centerPad("Continent", 20) + "|"
-                + centerPad("Country Code", 20) + "|"
-                + centerPad("Population", 20) + "|"
-                + centerPad("Size", 20) + "|"
-        );
-        
-        String separator = "-";
-        System.out.println(separator.repeat(119));
-        int i = 1;
-        for (Country country : allCountries) {
-            String numString = Integer.toString(i) + ".";
-            System.out.println(
-                    centerPad(numString, 4)
-                    + centerPad(country.getName(), 30) 
-                    + "|" + centerPad(country.getContinent(), 20)
-                    + "|" + centerPad(country.getCountryCode(), 20) 
-                    + "|" + centerPad(Integer.toString(country.getPopulation()), 20) 
-                    + "|" + centerPad(Integer.toString(country.getSize()), 20) + "|"); 
 
-            i++;
-        }
-    }
-
-    // EFFECTS: Makes an ArrayList with every country from every continent
-    public ArrayList<Country> getAllCountries() {
-        ArrayList<Country> allCountries = new ArrayList<Country>();
-        allCountries.addAll(africa.getCountries());
-        allCountries.addAll(asia.getCountries());
-        allCountries.addAll(europe.getCountries());
-        allCountries.addAll(northAmerica.getCountries());
-        allCountries.addAll(oceania.getCountries());
-        allCountries.addAll(southAmerica.getCountries());
-
-        return allCountries;
-    }
-
-
+        // ----------** Add Country Methods **----------
     // EFFECTS: Asks user questions and returns a country
     public Country getUserCountry() {
         System.out.print("Country Name: ");
@@ -210,17 +168,6 @@ public class App {
         int size = getUserIntInput();
         
         return new Country(name, countryCode, continent, population, size);
-    }
-
-    // EFFECTS: Returns an integer string from the user
-    public int getUserIntInput() {
-        while (true) {
-            String numString = getUserInput();
-            if (isInteger(numString)) {
-                return Integer.parseInt(numString);
-            }
-            System.out.print("Not a number, please try again: ");
-        }
     }
 
     // REQUIRES: c is one of: ("africa", "asia", "europe", "north america", "oceania", "south america")
@@ -268,11 +215,11 @@ public class App {
 
 
 
-    // ** Main Menu Methods **
-    // EFFECTS: Runs the main menu returning one of: "g", "a", "v", "q"
+    // ----------** Main Menu Methods **----------
+    // EFFECTS: Runs the main menu returning one of: "g", "a", "v", "e"
     public String runMainMenu() {
         ArrayList<String> validCommands = new ArrayList<String>();
-        Collections.addAll(validCommands, "g", "a", "v", "q");
+        Collections.addAll(validCommands, "g", "a", "v", "e");
         
         while (true) {
             printMainMenu();
@@ -295,13 +242,13 @@ public class App {
                 + "|    'G' - Select Game      |\n"
                 + "|    'A' - Add Country      |\n"
                 + "|    'V' - View Countries   |\n"
-                + "|    'Q' - Quit Program     |\n"
+                + "|    'E' - Exit Program     |\n"
                 + "|___________________________|");
     }
 
 
 
-    // ** Game Select Menu Methods ** 
+    // ----------** Game Select Menu Methods **----------
     // EFFECTS: Runs the game selector menu returning one of: "P", "L", "T", "G", "R" (not case sensitive)
     public String runGameSelector() {
         ArrayList<String> validCommands = new ArrayList<String>();
@@ -349,6 +296,20 @@ public class App {
     }
 
 
+    // ----------** General Methods **----------
+    // EFFECTS: Makes an ArrayList with every country from every continent
+    public ArrayList<Country> getAllCountries() {
+        ArrayList<Country> allCountries = new ArrayList<Country>();
+        allCountries.addAll(africa.getCountries());
+        allCountries.addAll(asia.getCountries());
+        allCountries.addAll(europe.getCountries());
+        allCountries.addAll(northAmerica.getCountries());
+        allCountries.addAll(oceania.getCountries());
+        allCountries.addAll(southAmerica.getCountries());
+
+        return allCountries;
+    }
+
     // EFFECTS: Returns what is typed by the user
     public String getUserInput() {
         Scanner s = new Scanner(System.in);
@@ -365,8 +326,7 @@ public class App {
         }
     }
 
-
-    // Returns the given string centered between spaces to fill up totalSpace
+    // EFFECTS: Returns the given string centered between spaces to fill up totalSpace
     public String centerPad(String s, int totalSpace) {
         int padding =  totalSpace - s.length();
         String padChar = " ";
@@ -380,6 +340,47 @@ public class App {
             } else {
                 return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
             }
+        }
+    }
+
+    // EFFECTS: Returns an integer string from the user
+    public int getUserIntInput() {
+        while (true) {
+            String numString = getUserInput();
+            if (isInteger(numString)) {
+                return Integer.parseInt(numString);
+            }
+            System.out.print("Not a number, please try again: ");
+        }
+    }
+
+    // EFFECTS: Prints all countries and their fields
+    public void printCountries() {
+        ArrayList<Country> allCountries = getAllCountries();
+        
+        System.out.println(
+                "|    "
+                + centerPad("Name", 29) + "|"
+                + centerPad("Continent", 20) + "|"
+                + centerPad("Country Code", 20) + "|"
+                + centerPad("Population", 20) + "|"
+                + centerPad("Size", 20) + "|"
+        );
+        
+        String separator = "-";
+        System.out.println(separator.repeat(119));
+        int i = 1;
+        for (Country country : allCountries) {
+            String numString = Integer.toString(i) + ".";
+            System.out.println(
+                    centerPad(numString, 4)
+                    + centerPad(country.getName(), 30) 
+                    + "|" + centerPad(country.getContinent(), 20)
+                    + "|" + centerPad(country.getCountryCode(), 20) 
+                    + "|" + centerPad(Integer.toString(country.getPopulation()), 20) 
+                    + "|" + centerPad(Integer.toString(country.getSize()), 20) + "|"); 
+
+            i++;
         }
     }
 }
