@@ -7,14 +7,14 @@ import model.Country;
 // Guess country game
 public class GuessCountry extends Game {
 
-    // EFFECTS: Calls the runGame method
+    // EFFECTS: Introduces and runs game
     public GuessCountry(ArrayList<Country> countryList) {
     }
 
 
     // EFFECTS: Runs the country guesser game
     @Override
-    public void runGame(ArrayList<Country> countryList) {
+    public void runGame() {
     }
 
     // EFFECTS: Prints the game rules and commands
@@ -36,6 +36,10 @@ public class GuessCountry extends Game {
             "|                                                                           |" +
             "_____________________________________________________________________________"
         );
+    }
+
+    @Override
+    public void endScreen(int score) {
     }
     
 }

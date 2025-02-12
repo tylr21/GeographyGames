@@ -12,7 +12,7 @@ public class TypeCountries extends Game {
     int totalCountries;
 
 
-    // EFFECTS: Introduces and runs game
+    // EFFECTS: Introduces game, initializes totalCountries & countryList, and runs game
     public TypeCountries(ArrayList<Country> countryList) {
         this.totalCountries = countryList.size();
         this.countryList = countryList;

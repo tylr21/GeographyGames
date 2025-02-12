@@ -2,7 +2,6 @@ package ui;
 
 import java.util.*;
 
-import model.Country;
 
 // Abstract class for game
 public abstract class Game {
