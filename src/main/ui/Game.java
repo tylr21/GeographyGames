@@ -8,7 +8,7 @@ import model.Country;
 public abstract class Game {
 
     // EFFECTS: Runs the game
-    public abstract void runGame(ArrayList<Country> countryList);
+    public abstract void runGame();
 
 
     // EFFECTS: Introduces the game & rules
@@ -20,8 +20,6 @@ public abstract class Game {
         return obj.nextLine();
     }
 
-    // EFFECTS: Randomizes the given ArrayList object
-    public void randomizeList(ArrayList<Country> list) {
-        Collections.shuffle(list);
-    }
+    // EFFECTS: Prints stats at the end of the game
+    public abstract void endScreen(int score);
 }
