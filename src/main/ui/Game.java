@@ -20,5 +20,23 @@ public abstract class Game {
     }
 
     // EFFECTS: Prints stats at the end of the game
-    public abstract void endScreen(int score);
+    public abstract void endScreen();
+
+
+    // REQUIRES: Command is one of "q" or "e"
+    // EFFECTS: Ends game and prints stats or exits program
+    public void manageExits(String command, int score) {
+        if (command.equals("q")) {
+            endScreen();
+            keyToContinue();
+        } else {
+            System.exit(0);
+        }
+    }
+
+    // EFFECTS: Waits for user to press key before continuing code
+    public void keyToContinue() {
+        System.out.print("Press any key to continue: ");
+        getUserInput();
+    }
 }

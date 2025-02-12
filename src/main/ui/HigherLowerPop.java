@@ -39,8 +39,9 @@ public class HigherLowerPop extends Game {
         );
     }
 
+    // EFFECTS: Prints stats at the end of the game
     @Override
-    public void endScreen(int score) {
+    public void endScreen() {
     }
     
 

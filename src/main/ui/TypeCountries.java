@@ -10,12 +10,14 @@ public class TypeCountries extends Game {
 
     ArrayList<Country> countryList;
     int totalCountries;
-
+    int score;
 
     // EFFECTS: Introduces game, initializes totalCountries & countryList, and runs game
     public TypeCountries(ArrayList<Country> countryList) {
         this.totalCountries = countryList.size();
         this.countryList = countryList;
+        this.score = 0;
+
         System.out.println(totalCountries);
         introduceGame();
         runGame();
@@ -28,7 +30,6 @@ public class TypeCountries extends Game {
 
         System.out.println("Begin!");
 
-        int score = 0; 
         while (true) {
 
             String userGuess = getUserInput().toLowerCase();
@@ -49,6 +50,7 @@ public class TypeCountries extends Game {
 
             if (score == totalCountries) {
                 System.out.println("You have named all the countries! Well done!");
+                keyToContinue();
                 break;
             }
         }
@@ -93,7 +95,7 @@ public class TypeCountries extends Game {
 
     // EFFECTS: Prints stats at the end of the game
     @Override
-    public void endScreen(int score) {
+    public void endScreen() {
         
         System.out.println();
         System.out.println("You missed the following " + countryList.size() + " countries:");
@@ -116,18 +118,5 @@ public class TypeCountries extends Game {
         System.out.println(" ____________________________");
         System.out.println("| Final Score: " + score + " out of " + totalCountries + ".  |");
         System.out.println(" ----------------------------");
-    }
-
-
-    // REQUIRES: Command is one of "q" or "e"
-    // EFFECTS: Ends game and prints stats or exits program
-    public void manageExits(String command, int score) {
-        if (command.equals("q")) {
-            endScreen(score);
-            System.out.print("Press any key to continue: ");
-            getUserInput();
-        } else {
-            System.exit(0);
-        }
     }
 }
