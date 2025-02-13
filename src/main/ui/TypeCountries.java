@@ -8,9 +8,9 @@ import model.Country;
 // Represents the country typing game
 public class TypeCountries extends Game {
 
-    ArrayList<Country> countryList;
-    int totalCountries;
-    int score;
+    private ArrayList<Country> countryList;
+    private int totalCountries;
+    private int score;
 
     // EFFECTS: Introduces game, initializes totalCountries & countryList, and runs game
     public TypeCountries(ArrayList<Country> countryList) {

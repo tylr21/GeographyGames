@@ -46,19 +46,19 @@ public abstract class Game {
     }
 
         // EFFECTS: Returns the given string centered between spaces to fill up totalSpace
-        public String centerPad(String s, int totalSpace) {
-            int padding =  totalSpace - s.length();
-            String padChar = " ";
-    
-            
-            if (padding <= 0) {
-                return s;
+    public String centerPad(String s, int totalSpace) {
+        int padding =  totalSpace - s.length();
+        String padChar = " ";
+
+        
+        if (padding <= 0) {
+            return s;
+        } else {
+            if (padding % 2 == 0) {
+                return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2);
             } else {
-                if (padding % 2 == 0) {
-                    return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2);
-                } else {
-                    return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
-                }
+                return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
             }
         }
+    }
 }

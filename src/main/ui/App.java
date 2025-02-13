@@ -58,23 +58,7 @@ public class App {
     // EFFECTS: Gets input from user and returns an ArrayList of continent names
     public ArrayList<String> pickContinents() {
         ArrayList<String> continents = new ArrayList<String>();
-        System.out.println(
-                  " _______________________________________\n"
-                + "|          Select Continents            |\n"
-                + "|          _________________            |\n"
-                + "|                                       |\n"
-                + "|    0 - All Countries                  |\n"
-                + "|    1 - North America                  |\n"
-                + "|    2 - South America                  |\n"
-                + "|    3 - Europe                         |\n"
-                + "|    4 - Africa                         |\n"
-                + "|    5 - Asia                           |\n"
-                + "|    6 - Oceania                        |\n"
-                + "|                                       |\n"
-                + " --------------------------------------- ");
-        System.out.println("To select continents, type the numbers of the continents you want.");
-        System.out.println("Ex. For Europe and Africa, type 34");
-        System.out.println();
+        printContinentMenu();
         String numberInput = Integer.toString(getUserIntInput());
 
         for (int i = 0; i < numberInput.length(); i++) {
@@ -100,6 +84,27 @@ public class App {
         
         return continents;
     }
+
+    // EFFECTS: Prints the commands for the continent picker 
+    public void printContinentMenu() {
+        System.out.println(
+                  " _______________________________________\n"
+                + "|          Select Continents            |\n"
+                + "|          _________________            |\n"
+                + "|                                       |\n"
+                + "|    0 - All Countries                  |\n"
+                + "|    1 - North America                  |\n"
+                + "|    2 - South America                  |\n"
+                + "|    3 - Europe                         |\n"
+                + "|    4 - Africa                         |\n"
+                + "|    5 - Asia                           |\n"
+                + "|    6 - Oceania                        |\n"
+                + "|_______________________________________|");
+        System.out.println("To select continents, type the numbers of the continents you want.");
+        System.out.println("Ex. For Europe and Africa, type 34");
+        System.out.println();
+    }
+
 
     // REQUIRES: Strings in the ArrayList must be one of the continent names:
     //          ("Africa", "Asia", "Europe", "North America", "Oceania", "South America") or "All"
@@ -291,6 +296,7 @@ public class App {
         }
     }
 
+    // EFFECTS: Prints the main menu
     public void printMainMenu() {
         System.out.println(
                   " ___________________________\n"
@@ -326,6 +332,7 @@ public class App {
         }
     }
 
+    // EFFECTS: Prints the game selector menu
     public void printGameSelectorMenu() {
         System.out.println(
                   " ________________________________________\n"

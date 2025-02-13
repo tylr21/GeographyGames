@@ -33,10 +33,9 @@ public class HigherLowerPop extends Game {
     public void runGame() {
 
         while (true) {
-            
-            System.out.println("----------------------------");
-            System.out.println("Given: " 
-                        + previousCountry.getName() + " - " + addCommas(previousCountry.getPopulation()));
+
+            System.out.println("----------------------------\nGiven: "
+                    + previousCountry.getName() + " - " + addCommas(previousCountry.getPopulation()));
             System.out.println("Guess: " + currentCountry.getName());
 
 
@@ -98,15 +97,15 @@ public class HigherLowerPop extends Game {
     @Override
     public void endScreen() {
         System.out.println(
-            " __________________________________\n"
-          + "|                                  |\n"
-          + "|            GAME OVER             |\n"
-          + "|         ---------------          |\n"
-          + "|                                  |\n"
-          + "|" + centerPad("Final Score:  " + score + " / " + (totalCountries - 1), 34) + "|\n"
-          + "|                                  |\n"
-          + "|                                  |\n"
-          + "|__________________________________|");
+                  " __________________________________\n"
+                + "|                                  |\n"
+                + "|            GAME OVER             |\n"
+                + "|         ---------------          |\n"
+                + "|                                  |\n"
+                + "|" + centerPad("Final Score:  " + score + " / " + (totalCountries - 1), 34) + "|\n"
+                + "|                                  |\n"
+                + "|                                  |\n"
+                + "|__________________________________|");
     }
     
 
