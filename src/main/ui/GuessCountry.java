@@ -10,10 +10,10 @@ import model.Country;
 public class GuessCountry extends Game {
 
     private ArrayList<Country> countryList;
-    int score;
-    int mistakes;
-    int skips;
-    int totalCountries;
+    private int score;
+    private int mistakes;
+    private int skips;
+    private int totalCountries;
 
     // EFFECTS: Introduces game, initializes fields, and runs game
     public GuessCountry(ArrayList<Country> countryList) {
@@ -42,7 +42,7 @@ public class GuessCountry extends Game {
 
             String guess = getUserInput().toLowerCase();
             if (guess.equals("q") || guess.equals("e")) {
-                manageExits(guess, score);
+                manageExits(guess);
                 break;
             } else if (guess.equals(c.getName().toLowerCase()) || guess.equals(c.getCountryCode().toLowerCase())) {
                 handleCorrect();
@@ -109,10 +109,10 @@ public class GuessCountry extends Game {
     // EFFECTS: Prints statistics about a country
     public void printCountryStats(Country country) {
         System.out.println("Continent: " + country.getContinent());
-        System.out.println("Population: " + String.format("%,d", country.getPopulation()));
-        System.out.println("Landmass: " + String.format("%,d", country.getSize()));
+        System.out.println("Population: " + addCommas(country.getPopulation()));
+        System.out.println("Landmass: " + addCommas(country.getSize()));
     }
-    
+
     // MODIFIES: this
     // EFFECTS: Increments score, prints current score, and removes current country from countryList
     public void handleCorrect() {
@@ -139,24 +139,5 @@ public class GuessCountry extends Game {
         System.out.println();
         endScreen();
         keyToContinue();
-    }
-
-
-
-    // EFFECTS: Returns the given string centered between spaces to fill up totalSpace
-    public String centerPad(String s, int totalSpace) {
-        int padding =  totalSpace - s.length();
-        String padChar = " ";
-
-        
-        if (padding <= 0) {
-            return s;
-        } else {
-            if (padding % 2 == 0) {
-                return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2);
-            } else {
-                return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
-            }
-        }
     }
 }

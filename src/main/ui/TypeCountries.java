@@ -36,7 +36,7 @@ public class TypeCountries extends Game {
             int userInputIndex = getCountryIndex(userGuess);
 
             if (userGuess.equals("q") || userGuess.equals("e")) {
-                manageExits(userGuess, score);
+                manageExits(userGuess);
                 break;
             } else if (userInputIndex == -1) {
                 System.out.println("That is not a valid country, please try again.");

@@ -25,7 +25,7 @@ public abstract class Game {
 
     // REQUIRES: Command is one of "q" or "e"
     // EFFECTS: Ends game and prints stats or exits program
-    public void manageExits(String command, int score) {
+    public void manageExits(String command) {
         if (command.equals("q")) {
             endScreen();
             keyToContinue();
@@ -39,4 +39,26 @@ public abstract class Game {
         System.out.print("Press any key to continue: ");
         getUserInput();
     }
+
+    // EFFECTS: Given a number, returns a string of that number with commas
+    public String addCommas(int n) {
+        return String.format("%,d", n);
+    }
+
+        // EFFECTS: Returns the given string centered between spaces to fill up totalSpace
+        public String centerPad(String s, int totalSpace) {
+            int padding =  totalSpace - s.length();
+            String padChar = " ";
+    
+            
+            if (padding <= 0) {
+                return s;
+            } else {
+                if (padding % 2 == 0) {
+                    return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2);
+                } else {
+                    return padChar.repeat(padding / 2) + s + padChar.repeat(padding / 2 + 1);
+                }
+            }
+        }
 }
