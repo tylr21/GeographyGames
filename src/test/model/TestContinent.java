@@ -58,4 +58,19 @@ public class TestContinent {
         assertEquals(testList, emptyContinent.getCountries());
     }
 
+    @Test
+    void testRemoveCountry() {
+        Continent emptyContinent = new Continent("empty");
+
+        ArrayList<Country> testList = new ArrayList<Country>();
+
+        Country randomCountry = new Country("test", "TE", "Antarctica", 0, 0);
+        
+        
+        testList.add(randomCountry);
+        testList.remove(randomCountry);
+        assertEquals(testList, emptyContinent.getCountries());
+
+    }
+
 }
