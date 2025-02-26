@@ -34,3 +34,7 @@ In 10th grade, I was given a homework assignment in my history class to memorize
 - I want to be able to play Higher/Lower - Size
 - I want to be able to end the games while playing
 - I want to be able to exit the entire program during the games and in the main menu
+- I want to be able to save my added countries
+- I want to be able to load my added countries
+- I want to be able to save my removed countries
+- I want to be able to load my removed countries
