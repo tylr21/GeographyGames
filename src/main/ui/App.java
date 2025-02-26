@@ -225,12 +225,15 @@ public class App {
     public void removeCountry() {
         String continent = "";
         Country country = null;
-        String removeCountry = "";
         
         System.out.println("What is the name of the country you would like to remove?");
 
-        while (!removeCountry.equals("r")) {
+        while (true) {
             String removedCountry = getUserInput().toLowerCase();
+
+            if (removedCountry.equals("r")) {
+                break;
+            }
 
             for (Country c : getAllCountries()) {
                 if (removedCountry.equals(c.getName().toLowerCase())) {
@@ -246,7 +249,6 @@ public class App {
             } else {
                 break;
             }
-            
         }
 
         removeFromContinent(continent, country);

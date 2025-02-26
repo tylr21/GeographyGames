@@ -1,7 +1,7 @@
 package model;
 
-import java.io.*;
 import java.util.*;
+import json.JsonFileReader;
 
 
 // Represents a continent with a list of countries in that continent. 
@@ -43,31 +43,16 @@ public class Continent {
     // MODIFIES: this
     // EFFECTS: Given a continent, adds all of the countries in that continent to this.countries
     public void setCountries(String continent) {
-        String filePath = "src\\main\\model\\CountryList.csv";
-        String l = "";
-        Country c;
-
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(filePath));
-
-            while ((l = reader.readLine()) != null) {
-                String[] countryFields = l.split(",");
                 
-                if (countryFields[2].equals(continent)) {
-                    c = new Country(countryFields[0], countryFields[1], countryFields[2], 
-                    Integer.parseInt(countryFields[3]), Integer.parseInt(countryFields[4]));
+        String filePath = "data\\defaultCountries.json";
+        
+        ArrayList<Country> allCountries = JsonFileReader.getCountriesFromFile(filePath);
 
+        for (Country c : allCountries) {
+            if (c.getContinent().equals(continent)) {
 
-                    this.countries.add(c);
-                }    
+                countries.add(c);
             }
-
-            reader.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-
-
     }
 }
