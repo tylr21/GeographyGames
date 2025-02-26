@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Contains functions for writing json files
-public class FileWriter {
+public class JsonFileWriter {
     
 
     // REQUIRES: filePath is a valid relative json filePath
