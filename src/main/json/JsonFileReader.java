@@ -12,7 +12,7 @@ import model.Country;
 public class JsonFileReader {
     
 
-    // REQUIRES: filePath is a valid relative json filePath
+    // REQUIRES: filePath is a valid relative path to a json file that contains a list of countries
     // EFFECTS: Reads through given file and returns an ArrayList of countries in that file
     public static ArrayList<Country> getCountriesFromFile(String filePath){
         
@@ -49,9 +49,30 @@ public class JsonFileReader {
     }
     
 
-    // REQUIRES: filePath is a valid relative json filePath
+    // REQUIRES: filePath is a valid relative path to a json file that contains a list of string
     // EFFECTS: Reads through given file and returns an ArrayList of strings in that file
-    public ArrayList<String> getStringsFromFile(String filePath) {
-        return null;
+    public static ArrayList<String> getStringsFromFile(String filePath) {
+        
+        String jsonString = "";
+        
+        BufferedReader br;
+        try {
+            br = new BufferedReader(new FileReader(filePath));
+            String currentLine;
+            while ((currentLine = br.readLine()) != null) {
+                jsonString += currentLine;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        JSONArray ja = new JSONArray(jsonString);
+
+        ArrayList<String> result = new ArrayList<String>();
+        for (int i = 0; i < ja.length(); i++) {
+            result.add(ja.getString(i));
+        }
+
+        return result;
     }
 }
