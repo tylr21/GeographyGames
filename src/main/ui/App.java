@@ -4,6 +4,7 @@ import java.util.*;
 
 import model.Continent;
 import model.Country;
+import model.SaveData;
 
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {
@@ -15,6 +16,8 @@ public class App {
     Continent oceania = new Continent("Oceania");
     Continent southAmerica = new Continent("South America");
 
+    ArrayList<Country> addedCountries = new ArrayList<Country>();
+    ArrayList<String> removedCountries = new ArrayList<String>();
 
     // EFFECTS: Calls the runApp method
     public App() {
@@ -48,6 +51,23 @@ public class App {
                 System.out.print("Type anything to contine to main menu: ");
                 getUserInput();
     
+            } else if (mmChoice.equals("s")) { // Save data
+
+                while (true) {
+                    System.out.println(SaveData.saveOptionsString());
+                    System.out.println("Enter Command: ");
+
+                    String input = getUserInput().toLowerCase();
+                    if (input.equals("a") || input.equals("r") || input.equals("b")) {
+                        new SaveData(addedCountries, removedCountries, input);
+                        break;
+                    } else {
+                        System.out.println("That is not a command, try again.");
+                    }
+                }
+
+            } else if (mmChoice.equals("l")) { // Load data
+
             } else if (mmChoice.equals("e")) { // Quit
                 System.exit(0);
             }
@@ -204,6 +224,8 @@ public class App {
     public void addCountry(Country country) {
         String continent = country.getContinent();
 
+        addedCountries.add(country);
+
         if (continent.equals("Africa")) {
             africa.addCountry(country);
         } else if (continent.equals("Asia")) {
@@ -239,6 +261,7 @@ public class App {
                 if (removedCountry.equals(c.getName().toLowerCase())) {
                     continent = c.getContinent();
                     country = c;
+                    removedCountries.add(removedCountry);
                     break;
                 }
             }
@@ -280,10 +303,10 @@ public class App {
 
 
     // ----------** Main Menu Methods **----------
-    // EFFECTS: Runs the main menu returning one of: "g", "a", "r", "v", "e"
+    // EFFECTS: Runs the main menu returning one of: "g", "a", "r", "v", "s", "l", "e"
     public String runMainMenu() {
         ArrayList<String> validCommands = new ArrayList<String>();
-        Collections.addAll(validCommands, "g", "a", "r", "v", "e");
+        Collections.addAll(validCommands, "g", "a", "r", "v", "s", "l", "e");
         
         while (true) {
             printMainMenu();
@@ -308,6 +331,9 @@ public class App {
                 + "|    'A' - Add Country      |\n"
                 + "|    'R' - Remove Country   |\n"
                 + "|    'V' - View Countries   |\n"
+                + "|___________________________|\n"
+                + "|    'S' - Save Data        |\n"
+                + "|    'L' - Load Data        |\n"
                 + "|    'E' - Exit Program     |\n"
                 + "|___________________________|");
     }
