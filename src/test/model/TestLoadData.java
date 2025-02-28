@@ -8,8 +8,6 @@ import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
 
-import json.JsonFileWriter;
-
 public class TestLoadData {
     
     ArrayList<Country> addedCountries;
@@ -43,5 +41,4 @@ public class TestLoadData {
     public void getRemovedCountries() {
         assertEquals(removedCountries, LoadData.getRemovedCountries());
     }
-
 }
