@@ -21,8 +21,7 @@ public class SaveData {
 
     // EFFECTS: Returns the menu string
     public static String saveOptionsString() {
-                return 
-                  " __________________________________\n"
+        return    " __________________________________\n"
                 + "|            SAVE MENU             |\n"
                 + "|           ___________            |\n"
                 + "|                                  |\n"

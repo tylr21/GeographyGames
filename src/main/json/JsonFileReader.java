@@ -14,7 +14,7 @@ public class JsonFileReader {
 
     // REQUIRES: filePath is a valid relative path to a json file that contains a list of countries
     // EFFECTS: Reads through given file and returns an ArrayList of countries in that file
-    public static ArrayList<Country> getCountriesFromFile(String filePath){
+    public static ArrayList<Country> getCountriesFromFile(String filePath) {
         
         String jsonString = "";
         
