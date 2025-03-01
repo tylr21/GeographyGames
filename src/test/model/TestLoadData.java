@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
 
+import persistence.LoadData;
+import persistence.SaveData;
+
 public class TestLoadData {
     
     ArrayList<Country> addedCountries;

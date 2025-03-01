@@ -1,8 +1,8 @@
-package model;
+package persistence;
 
 import java.util.ArrayList;
 
-import persistence.JsonFileReader;
+import model.Country;
 
 public class LoadData {
 

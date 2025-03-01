@@ -1,8 +1,8 @@
-package model;
+package persistence;
 
 import java.util.ArrayList;
 
-import persistence.JsonFileWriter;
+import model.Country;
 
 // Manages saving user data
 public class SaveData {

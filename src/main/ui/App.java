@@ -4,8 +4,8 @@ import java.util.*;
 
 import model.Continent;
 import model.Country;
-import model.LoadData;
-import model.SaveData;
+import persistence.LoadData;
+import persistence.SaveData;
 
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {

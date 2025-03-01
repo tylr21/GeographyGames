@@ -9,6 +9,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import persistence.JsonFileReader;
+import persistence.SaveData;
 
 public class TestSaveData {
     
