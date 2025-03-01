@@ -59,7 +59,7 @@ public class TestSaveData {
                 + "|                                  |\n"
                 + "|    'A' - Save added countries    |\n"
                 + "|    'R' - Save removed countries  |\n"
-                + "|    'B' - Save all                |\n"
+                + "|    'B' - Save both               |\n"
                 + "|__________________________________|";
         
         assertEquals(expectedString, SaveData.saveOptionsString());

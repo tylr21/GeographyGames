@@ -66,9 +66,8 @@ public class TestContinent {
 
         Country randomCountry = new Country("test", "TE", "Antarctica", 0, 0);
         
-        
-        testList.add(randomCountry);
-        testList.remove(randomCountry);
+        emptyContinent.addCountry(randomCountry);
+        emptyContinent.removeCountry(randomCountry);
         assertEquals(testList, emptyContinent.getCountries());
 
     }

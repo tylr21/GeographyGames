@@ -16,4 +16,22 @@ public class TestCountry {
         assertEquals(123753041, japan.getPopulation());
         assertEquals(364555, japan.getSize());
     }
+
+    @Test
+    public void testGetPopulation() {
+
+        Country c = new Country("a", "AC", "Asia", 9, 9);
+
+        assertEquals(9, c.getPopulation());
+
+    }
+
+    @Test
+    public void testGetSize() {
+
+        Country c = new Country("a", "AC", "Asia", 9, 9);
+
+        assertEquals(9, c.getPopulation());
+
+    }
 }
