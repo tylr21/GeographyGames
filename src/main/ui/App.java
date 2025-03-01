@@ -4,6 +4,7 @@ import java.util.*;
 
 import model.Continent;
 import model.Country;
+import model.LoadData;
 import model.SaveData;
 
 // Represents the user interface, combines all of the code to have the menus and games
@@ -45,33 +46,57 @@ public class App {
             } else if (mmChoice.equals("r")) { // Remove country
                 removeCountry();
             } else if (mmChoice.equals("v")) { // View countries
-    
-                printCountries();
-                System.out.println("");
-                System.out.print("Type anything to contine to main menu: ");
-                getUserInput();
-    
+                runViewCountries();
             } else if (mmChoice.equals("s")) { // Save data
-
-                while (true) {
-                    System.out.println(SaveData.saveOptionsString());
-                    System.out.println("Enter Command: ");
-
-                    String input = getUserInput().toLowerCase();
-                    if (input.equals("a") || input.equals("r") || input.equals("b")) {
-                        new SaveData(addedCountries, removedCountries, input);
-                        break;
-                    } else {
-                        System.out.println("That is not a command, try again.");
-                    }
-                }
-
+                runSaveData();
             } else if (mmChoice.equals("l")) { // Load data
-
+                runLoadData();
             } else if (mmChoice.equals("e")) { // Quit
                 System.exit(0);
             }
         }
+    }
+
+    // MODIFIES: addedCountries.json or removedCountries.json
+    // EFFECTS: Saves inputted data to json file
+    public void runSaveData() {
+        while (true) {
+            System.out.println(SaveData.saveOptionsString());
+            System.out.println("Enter Command: ");
+
+            String input = getUserInput().toLowerCase();
+            if (input.equals("a") || input.equals("r") || input.equals("b")) {
+                new SaveData(addedCountries, removedCountries, input);
+                break;
+            } else {
+                System.out.println("That is not a valid command, try again.");
+            }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Loads saved data from json file
+    public void runLoadData() {
+        while (true) {
+            System.out.println(LoadData.loadOptionsString());
+            System.out.println("Enter Command: ");
+            String input = getUserInput().toLowerCase();
+            if (input.equals("a") || input.equals("r") || input.equals("b")) {
+                new LoadData(africa.getCountries(), asia.getCountries(), europe.getCountries(), 
+                northAmerica.getCountries(), oceania.getCountries(), southAmerica.getCountries(), input);
+                break;
+            } else {
+                System.out.println("That is not a valid command, try again.");
+            }
+        }
+    }
+
+    // EFFECTS: Prints all countries and waits for user input
+    public void runViewCountries() {
+        printCountries();
+        System.out.println("");
+        System.out.print("Type anything to contine to main menu: ");
+        getUserInput();
     }
 
     // -----** Game Setup Methods **-----
