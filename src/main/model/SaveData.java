@@ -28,7 +28,7 @@ public class SaveData {
                 + "|                                  |\n"
                 + "|    'A' - Save added countries    |\n"
                 + "|    'R' - Save removed countries  |\n"
-                + "|    'B' - Save all                |\n"
+                + "|    'B' - Save both               |\n"
                 + "|__________________________________|";
     }
 
@@ -40,7 +40,7 @@ public class SaveData {
             saveAdded();
         } else if (c.equals("r")) {
             saveRemoved();
-        } else if (c.equals("b")) {
+        } else {
             saveAdded();
             saveRemoved();
         }
