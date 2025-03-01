@@ -1,7 +1,8 @@
 package model;
 
 import java.util.*;
-import json.JsonFileReader;
+
+import persistence.JsonFileReader;
 
 
 // Represents a continent with a list of countries in that continent. 

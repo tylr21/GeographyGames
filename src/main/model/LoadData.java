@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-import json.JsonFileReader;
+import persistence.JsonFileReader;
 
 public class LoadData {
 

@@ -1,4 +1,4 @@
-package json;
+package persistence;
 
 import java.io.FileWriter;
 import java.io.IOException;

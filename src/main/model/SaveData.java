@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-import json.JsonFileWriter;
+import persistence.JsonFileWriter;
 
 // Manages saving user data
 public class SaveData {
