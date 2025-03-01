@@ -13,7 +13,8 @@ public class LoadData {
     ArrayList<Country> oceania;
     ArrayList<Country> southAmerica;
 
-
+    // Modifies: App
+    // EFFECTS: Initializes fields and calls manageChoice with choice
     public LoadData(ArrayList<Country> africa, ArrayList<Country> asia, ArrayList<Country> europe, 
                     ArrayList<Country> northAmerica, ArrayList<Country> oceania, ArrayList<Country> 
                     southAmerica, String choice) {
@@ -28,6 +29,9 @@ public class LoadData {
         manageChoice(choice);
     }
 
+    // REQUIRES: Choice is one of: "a", "r", "b"
+    // MODIFIES: App
+    // EFFECTS: Loads data based on choice
     public void manageChoice(String choice) {
 
         if (choice.equals("a")) {
@@ -40,7 +44,8 @@ public class LoadData {
         }
     }
 
-
+    // MODIFIES: App
+    // EFFECTS: Adds countries from addedCountries.json to their respective continents
     public void parseAdded() {
         ArrayList<Country> allAdded = JsonFileReader.getCountriesFromFile("data\\addedCountries.json");
 
@@ -64,7 +69,8 @@ public class LoadData {
         }
     }
 
-
+    // MODIFIES: App
+    // EFFECTS: Removes countries from addedCountries.json from their respective continents
     public void parseRemoved() {
         ArrayList<String> allRemoved = JsonFileReader.getStringsFromFile("data\\removedCountries.json");
 
@@ -89,6 +95,7 @@ public class LoadData {
         }
     }
 
+    // EFFECTS: Returns country object with the same name as countryName
     public Country findCountry(String countryName) {
         ArrayList<Country> allCountries = new ArrayList<Country>();
 
@@ -101,7 +108,7 @@ public class LoadData {
         allCountries.addAll(southAmerica);
 
         for (Country c : allCountries) {
-            if (c.getName().equals(countryName)) {
+            if (c.getName().equalsIgnoreCase(countryName)) {
                 return c;
             }
         }
