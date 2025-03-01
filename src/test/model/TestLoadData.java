@@ -128,7 +128,7 @@ public class TestLoadData {
     @Test
     public void testManageChoice() {
 
-        LoadData ld = new LoadData(africa, asia, europe, northAmerica, oceania, southAmerica, "a"); // Calls manageChoice with option a
+        new LoadData(africa, asia, europe, northAmerica, oceania, southAmerica, "a"); // Calls manageChoice with option a
 
         assertEquals(2, africa.size());
         assertEquals(2, asia.size());
@@ -137,7 +137,7 @@ public class TestLoadData {
         assertEquals(2, oceania.size());
         assertEquals(3, southAmerica.size());
 
-        ld = new LoadData(africa, asia, europe, northAmerica, oceania, southAmerica, "r"); // Calls manageChoice with option r
+        new LoadData(africa, asia, europe, northAmerica, oceania, southAmerica, "r"); // Calls manageChoice with option r
 
         assertEquals(1, africa.size());
         assertEquals(1, asia.size());
