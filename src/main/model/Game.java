@@ -3,7 +3,7 @@ package model;
 public abstract class Game {
     
 
-    // Returns string of the game introduction
+    // EFFECTS: Returns string of the game introduction
     public abstract String getIntroduceGameString();
 
     // EFFECTS: Prints stats at the end of the game

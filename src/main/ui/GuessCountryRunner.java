@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Guess country game
-public class GuessCountry extends GameUI {
+public class GuessCountryRunner extends GameUI {
 
     private ArrayList<Country> countryList;
     private int score;
@@ -15,7 +15,7 @@ public class GuessCountry extends GameUI {
     private int totalCountries;
 
     // EFFECTS: Introduces game, initializes fields, and runs game
-    public GuessCountry(ArrayList<Country> countryList) {
+    public GuessCountryRunner(ArrayList<Country> countryList) {
         this.countryList = countryList;
         this.score = 0;
         this.mistakes = 0;

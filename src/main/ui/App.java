@@ -409,7 +409,7 @@ public class App {
         } else if (c.equals("t")) {
             new TypeCountries(makeGameCountryList(pickContinents()));
         } else if (c.equals("g")) {
-            new GuessCountry(makeGameCountryList(pickContinents()));
+            new GuessCountryRunner(makeGameCountryList(pickContinents()));
         }
     }
 
