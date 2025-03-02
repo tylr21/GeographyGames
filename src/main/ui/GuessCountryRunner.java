@@ -4,25 +4,16 @@ package ui;
 import java.util.ArrayList;
 
 import model.Country;
+import model.GuessCountry;
 
-// Guess country game
+// Represents the UI of the GuessCountry game
 public class GuessCountryRunner extends GameUI {
 
-    private ArrayList<Country> countryList;
-    private int score;
-    private int mistakes;
-    private int skips;
-    private int totalCountries;
+    private GuessCountry game;
 
     // EFFECTS: Introduces game, initializes fields, and runs game
     public GuessCountryRunner(ArrayList<Country> countryList) {
-        this.countryList = countryList;
-        this.score = 0;
-        this.mistakes = 0;
-        this.skips = 0;
-        this.totalCountries = countryList.size();
-
-        introduceGame();
+        this.game = new GuessCountry(countryList);
         runGame();
     }
 
@@ -31,112 +22,34 @@ public class GuessCountryRunner extends GameUI {
     @Override
     public void runGame() {
 
+        System.out.println(game.getIntroduceGameString());
+
         while (true) {
 
-            Country c = countryList.get(0);
-
             System.out.println("-----------------------");
-            printCountryStats(c);
+            System.out.println(game.getCountryStats());
             System.out.print("Guess: ");
 
-            String guess = getUserInput().toLowerCase();
+            String guess = getUserInput();
             if (guess.equals("q") || guess.equals("e")) {
                 manageExits(guess);
                 break;
-            } else if (guess.equals(c.getName().toLowerCase()) || guess.equals(c.getCountryCode().toLowerCase())) {
-                handleCorrect();
-            } else if (guess.equals("s")) {
-                handleSkip(c.getName());
             } else {
-                System.out.println("Incorrect. Try again.");
-                mistakes++;
+                System.out.println(game.manageGuess(guess));
             }
 
-            if (countryList.size() == 0) {
-                endGame();
+            if (game.gameOver()) {
+                System.out.println("There are no countries left.");
+                printEndScreen();
+                keyToContinue();
                 break;
             }
         }
     }
 
-
-    // EFFECTS: Prints the game rules and commands
-    @Override
-    public void introduceGame() {
-        System.out.println(
-                  " ___________________________________________________________________________\n"
-                + "|                            Guess Country                                  |\n"
-                + "|                          _________________                                |\n"
-                + "|                                                                           |\n"
-                + "|  RULES:                                                                   |\n"
-                + "|     - You will be given a countries continent, landmass (km^2), and       |\n"
-                + "|       population                                                          |\n"
-                + "|     - Guess which country it is by typing its name/country code           |\n"
-                + "|                                                                           |\n"
-                + "|                         ___________________                               |\n"
-                + "|  CONTROLS:                                                                |\n"
-                + "|     - S: Skip country                                                     |\n"
-                + "|     - Q: Quit game                                                        |\n"
-                + "|     - E: Exit program                                                     |\n"
-                + "|                                                                           |\n"
-                + "_____________________________________________________________________________"
-        );
-    }
-
-    // EFFECTS: Prints stats at the end of the game
-    @Override
-    public void endScreen() {
-
-        System.out.println(
-                  " __________________________________\n"
-                + "|                                  |\n"
-                + "|            GAME OVER             |\n"
-                + "|         ---------------          |\n"
-                + "|                                  |\n"
-                + "|" + centerPad("Countries Guessed: " + score + " / " + totalCountries, 34) + "|\n"
-                + "|                                  |\n"
-                + "|" + centerPad("Skips: " + Integer.toString(skips), 34) + "|\n"
-                + "|                                  |\n"
-                + "|" + centerPad("Mistakes: " + Integer.toString(mistakes), 34) + "|\n"
-                + "|                                  |\n"
-                + "|__________________________________|");
-
-
-    }
-
-
-    // EFFECTS: Prints statistics about a country
-    public void printCountryStats(Country country) {
-        System.out.println("Continent: " + country.getContinent());
-        System.out.println("Population: " + addCommas(country.getPopulation()));
-        System.out.println("Landmass: " + addCommas(country.getSize()));
-    }
-
-    // MODIFIES: this
-    // EFFECTS: Increments score, prints current score, and removes current country from countryList
-    public void handleCorrect() {
-        score++;
-        System.out.println("...................................");
-        System.out.println(". Correct! Current score: " + score + "       .");
-        countryList.remove(0);
-        System.out.println("...................................");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: Increments skips, and removes current country from countryList
-    public void handleSkip(String countryName) {
-        System.out.println("That country was " + countryName);
-        countryList.remove(0);
-        skips++;   
-    }
-
-
     // EFFECTS: Shows end of game stats and continues back to main menu
-    public void endGame() {
+    public void printEndScreen() {
         System.out.println();
-        System.out.println("There are no countries left.");
-        System.out.println();
-        endScreen();
-        keyToContinue();
+        System.out.println(game.getEndScreen());
     }
 }
