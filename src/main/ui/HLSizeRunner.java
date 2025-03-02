@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Represents the higher/lower game with country size
-public class HigherLowerSize extends GameUI {
+public class HLSizeRunner extends GameUI {
     
     private ArrayList<Country> countryList;
     private int score;
@@ -14,7 +14,7 @@ public class HigherLowerSize extends GameUI {
     private Country previousCountry;
 
     // EFFECTS: Introduces and runs game
-    public HigherLowerSize(ArrayList<Country> countryList) {
+    public HLSizeRunner(ArrayList<Country> countryList) {
         this.countryList = countryList;
         this.score = 0;
         this.totalCountries = countryList.size();

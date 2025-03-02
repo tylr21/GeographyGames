@@ -405,7 +405,7 @@ public class App {
         if (c.equals("p")) {
             new HLPopulationRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("l")) {
-            new HigherLowerSize(makeGameCountryList(pickContinents()));
+            new HLSizeRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("t")) {
             new TypeCountries(makeGameCountryList(pickContinents()));
         } else if (c.equals("g")) {
