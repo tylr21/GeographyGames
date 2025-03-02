@@ -53,4 +53,38 @@ public class HigherLowerPop extends Game {
     public String getCurrentStats() {
         return null;
     }
+
+
+        // The following are getters
+        public ArrayList<Country> getCountryList() {
+            return countryList;
+        }
+    
+        public int getScore() {
+            return score;
+        }
+    
+        public int getTotalCountries() {
+            return totalCountries;
+        }
+    
+        public Country getPreviousCountry() {
+            return previousCountry;
+        }
+    
+        public Country getCurrentCountry() {
+            return currentCountry;
+        }
+    
+        public int getCurrentIndex() {
+            return currentIndex;
+        }
+    
+        public Boolean getGameOver() {
+            return gameOver;
+        }
+    
+        public Boolean getGameWon() {
+            return gameWon;
+        }
 }
