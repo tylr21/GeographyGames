@@ -403,7 +403,7 @@ public class App {
     // EFFECTS: Runs a game according to the given string
     public void manageGameSelectorChoice(String c) {
         if (c.equals("p")) {
-            new HigherLowerPop(makeGameCountryList(pickContinents()));
+            new HLPopulationRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("l")) {
             new HigherLowerSize(makeGameCountryList(pickContinents()));
         } else if (c.equals("t")) {

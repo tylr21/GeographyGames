@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Represents the higher/lower game with population
-public class HigherLowerPop extends GameUI {
+public class HLPopulationRunner extends GameUI {
 
     private ArrayList<Country> countryList;
     private int score;
@@ -14,7 +14,7 @@ public class HigherLowerPop extends GameUI {
     private Country previousCountry;
 
     // EFFECTS: Introduces and runs game
-    public HigherLowerPop(ArrayList<Country> countryList) {
+    public HLPopulationRunner(ArrayList<Country> countryList) {
         this.countryList = countryList;
         this.score = 0;
         this.totalCountries = countryList.size();
