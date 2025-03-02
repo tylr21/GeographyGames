@@ -4,7 +4,7 @@ import java.util.*;
 
 
 // Abstract class for game
-public abstract class Game {
+public abstract class GameUI {
 
     // EFFECTS: Runs the game
     public abstract void runGame();

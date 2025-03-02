@@ -6,7 +6,7 @@ import java.util.Collections;
 import model.Country;
 
 // Represents the country typing game
-public class TypeCountries extends Game {
+public class TypeCountries extends GameUI {
 
     private ArrayList<Country> countryList;
     private int totalCountries;

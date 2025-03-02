@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Represents the higher/lower game with population
-public class HigherLowerPop extends Game {
+public class HigherLowerPop extends GameUI {
 
     private ArrayList<Country> countryList;
     private int score;

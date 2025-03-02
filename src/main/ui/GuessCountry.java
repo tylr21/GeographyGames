@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import model.Country;
 
 // Guess country game
-public class GuessCountry extends Game {
+public class GuessCountry extends GameUI {
 
     private ArrayList<Country> countryList;
     private int score;
