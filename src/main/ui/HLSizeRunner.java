@@ -3,26 +3,16 @@ package ui;
 import java.util.ArrayList;
 
 import model.Country;
+import model.HigherLowerSize;
 
 // Represents the higher/lower game with country size
 public class HLSizeRunner extends GameUI {
-    
-    private ArrayList<Country> countryList;
-    private int score;
-    private int totalCountries;
-    private Country currentCountry;
-    private Country previousCountry;
 
+    HigherLowerSize game;
     // EFFECTS: Introduces and runs game
     public HLSizeRunner(ArrayList<Country> countryList) {
-        this.countryList = countryList;
-        this.score = 0;
-        this.totalCountries = countryList.size();
-        this.previousCountry = countryList.get(0);
-        this.currentCountry = countryList.get(1);
-        countryList.remove(0);
-
-        introduceGame();
+        game = new HigherLowerSize(countryList);
+        System.out.println(game.getIntroduceGameString());
         runGame();
     }
 
@@ -30,117 +20,34 @@ public class HLSizeRunner extends GameUI {
     @Override
     public void runGame() {
 
+
+
         while (true) {
             
-            System.out.println("----------------------------\nGiven: "
-                    + previousCountry.getName() + " - " + addCommas(previousCountry.getSize()));
-            System.out.println("Guess: " + currentCountry.getName());
-
-
-
-            String userGuess = getUserInput().toLowerCase();
+            System.out.println(game.getCurrentStats());
+            String userGuess = getUserInput();
             
-            Boolean higher = currentCountry.getSize() >= previousCountry.getSize();
-
             if (userGuess.equals("q") || userGuess.equals("e")) {
                 manageExits(userGuess);
                 break;
-            } else if ((userGuess.equals("h") && higher) || (userGuess.equals("l") && !higher)) {
-
-                printCorrect();
-
-                if (score == totalCountries - 1) {
-                    winGame();
-                    break;
-                }
-                nextFields();
-
-            } else if ((userGuess.equals("h") && !higher) || (userGuess.equals("l") && higher)) {
-                incorrectGuess();
-                break;
             } else {
-                System.out.println("Not a command, please try again.");
+                System.out.println(game.manageUserGuess(userGuess));
+            }
+
+            if (game.getGameOver()) {
+                if (game.getGameWon()) {
+                    System.out.println(game.gameWonString());
+                } else {
+                    printEndScreen();
+                }
+                keyToContinue();
+                break;
             }
         }
     }
 
-    // EFFECTS: Prints the game rules and commands
     @Override
-    public void introduceGame() {
-        System.out.println(
-                    "___________________________________________________________________________\n"
-                + "|                      Higher/Lower - Population                            |\n"
-                + "|                          _________________                                |\n"
-                + "|                                                                           |\n"
-                + "|  RULES:                                                                   |\n"
-                + "|     - 2 countries will be provided. One will have the size (km^2) shown.  |\n"
-                + "|       You will guess whether the 2nd country has Higher (H) or            |\n"
-                + "|       Lower (L) size than the given country.                              |\n"
-                + "|     - If you are correct, your score is incremented by 1                  |\n"
-                + "|     - If you are incorrect, the game ends                                 |\n"
-                + "|                                                                           |\n"
-                + "|                         ___________________                               |\n"
-                + "|  CONTROLS:                                                                |\n"
-                + "|     - H: Higher                                                           |\n"
-                + "|     - L: Lower                                                            |\n"
-                + "|                                                                           |\n"
-                + "|     - Q: Quit game                                                        |\n"
-                + "|     - E: Exit program                                                     |\n"
-                + "|                                                                           |\n"
-                + "_____________________________________________________________________________"
-        );
+    public void printEndScreen() {
+        System.out.println("\n" + game.getEndScreen());
     }
-
-    // EFFECTS: Prints stats at the end of the game
-    @Override
-    public void endScreen() {
-        System.out.println(
-                  " __________________________________\n"
-                + "|                                  |\n"
-                + "|            GAME OVER             |\n"
-                + "|         ---------------          |\n"
-                + "|                                  |\n"
-                + "|" + centerPad("Final Score:  " + score + " / " + (totalCountries - 1), 34) + "|\n"
-                + "|                                  |\n"
-                + "|                                  |\n"
-                + "|__________________________________|");
-    }
-
-    // EFFECTS: Updates currentCountry/previousCountry to get the next set of countries
-    public void nextFields() {
-        currentCountry = countryList.get(1);
-        previousCountry = countryList.get(0);
-        countryList.remove(0);
-    }
-
-    // EFFECTS: prints that the guess was incorrect and continues to endscreen
-    public void incorrectGuess() {
-        System.out.println("Incorrect. Game over.");
-        endScreen();
-        keyToContinue();
-    }
-
-    // EFFECTS: Prints out that the user won and calls endScreen
-    public void winGame() {
-        System.out.println("-----------------------------------------");
-        System.out.println("Correctly guessed all countries, you win!");
-        System.out.println("-----------------------------------------");
-        endScreen();
-        keyToContinue();
-    }
-
-    // EFFECTS: Prints that the guess was correct and increments score
-    public void printCorrect() {
-        score++;
-
-        System.out.println();
-        System.out.println("Correct! " 
-                    + currentCountry.getName() 
-                    + " has a population of: " 
-                    + addCommas(currentCountry.getSize()));
-        System.out.println("Score: " + score);
-    }
-
-
-
 }
