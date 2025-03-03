@@ -15,7 +15,7 @@ public class HigherLowerSize extends Game {
 
     // REQUIRES: countryList.size() > 1
     // EFFECTS: Initializes fields
-    public HigherLowerSize (ArrayList<Country> countryList) {
+    public HigherLowerSize(ArrayList<Country> countryList) {
         this.countryList = countryList;
         this.score = 0;
         this.totalCountries = countryList.size();
@@ -52,7 +52,7 @@ public class HigherLowerSize extends Game {
             + "|     - E: Exit program                                                     |\n"
             + "|                                                                           |\n"
             + "_____________________________________________________________________________";
-}
+    }
 
     // EFFECTS: Returns string of stats at the end of the game
     @Override
@@ -70,8 +70,8 @@ public class HigherLowerSize extends Game {
 
     // EFFECTS: Returns end screen of the game when won 
     public String gameWonString() {
-        return "-----------------------------------------\nCorrectly guessed all countries, you win!\n-----------------------------------------\n" +
-                getEndScreen();
+        return "-----------------------------------------\nCorrectly guessed all countries, you win!\n"
+            + "-----------------------------------------\n" + getEndScreen();
     }
 
     // MODIFIES: this
@@ -90,7 +90,7 @@ public class HigherLowerSize extends Game {
             score++;
             nextCountries();
             return "Correct! " + previousCountry.getName() + " has a size of: " 
-            + addCommas(previousCountry.getPopulation()) + "\nScore: " + score + ".";
+                + addCommas(previousCountry.getPopulation()) + "\nScore: " + score + ".";
         } else if (guess.equalsIgnoreCase("h") || guess.equalsIgnoreCase("l")) { // Incorrect
             gameOver = true;
             return "Incorrect. Game over.";
@@ -118,7 +118,7 @@ public class HigherLowerSize extends Game {
     // EFFECTS: Returns string of current countries stats
     public String getCurrentStats() {
         return "----------------------------\nGiven: " + previousCountry.getName() + " - " 
-        + addCommas(previousCountry.getSize()) + "\nGuess: " + currentCountry.getName();
+            + addCommas(previousCountry.getSize()) + "\nGuess: " + currentCountry.getName();
     }
 
 

@@ -17,7 +17,7 @@ public class HigherLowerPop extends Game {
 
     // REQUIRES: countryList.size() > 1
     // EFFECTS: Initializes fields
-    public HigherLowerPop (ArrayList<Country> countryList) {
+    public HigherLowerPop(ArrayList<Country> countryList) {
         this.countryList = countryList;
         this.score = 0;
         this.totalCountries = countryList.size();
@@ -34,26 +34,26 @@ public class HigherLowerPop extends Game {
     @Override
     public String getIntroduceGameString() {
         return                     
-          " ___________________________________________________________________________\n"
-        + "|                      Higher/Lower - Population                            |\n"
-        + "|                          _________________                                |\n"
-        + "|                                                                           |\n"
-        + "|  RULES:                                                                   |\n"
-        + "|     - 2 countries will be provided. One will have the population shown.   |\n"
-        + "|       You will guess whether the 2nd country has Higher (H) or            |\n"
-        + "|       Lower (L) population than the given country.                        |\n"
-        + "|     - If you are correct, your score is incremented by 1                  |\n"
-        + "|     - If you are incorrect, the game ends                                 |\n"
-        + "|                                                                           |\n"
-        + "|                         ___________________                               |\n"
-        + "|  CONTROLS:                                                                |\n"
-        + "|     - H: Higher                                                           |\n"
-        + "|     - L: Lower                                                            |\n"
-        + "|                                                                           |\n"
-        + "|     - Q: Quit game                                                        |\n"
-        + "|     - E: Exit program                                                     |\n"
-        + "|                                                                           |\n"
-        + "_____________________________________________________________________________";
+            " ___________________________________________________________________________\n"
+            + "|                      Higher/Lower - Population                            |\n"
+            + "|                          _________________                                |\n"
+            + "|                                                                           |\n"
+            + "|  RULES:                                                                   |\n"
+            + "|     - 2 countries will be provided. One will have the population shown.   |\n"
+            + "|       You will guess whether the 2nd country has Higher (H) or            |\n"
+            + "|       Lower (L) population than the given country.                        |\n"
+            + "|     - If you are correct, your score is incremented by 1                  |\n"
+            + "|     - If you are incorrect, the game ends                                 |\n"
+            + "|                                                                           |\n"
+            + "|                         ___________________                               |\n"
+            + "|  CONTROLS:                                                                |\n"
+            + "|     - H: Higher                                                           |\n"
+            + "|     - L: Lower                                                            |\n"
+            + "|                                                                           |\n"
+            + "|     - Q: Quit game                                                        |\n"
+            + "|     - E: Exit program                                                     |\n"
+            + "|                                                                           |\n"
+            + "_____________________________________________________________________________";
     }
 
     // EFFECTS: Returns string of stats at the end of the game
@@ -73,8 +73,8 @@ public class HigherLowerPop extends Game {
 
     // EFFECTS: Returns end screen of the game when won 
     public String gameWonString() {
-        return "-----------------------------------------\nCorrectly guessed all countries, you win!\n-----------------------------------------\n" +
-                getEndScreen(); 
+        return "-----------------------------------------\nCorrectly guessed all countries, you win!\n" 
+            + "-----------------------------------------\n" + getEndScreen(); 
     }
 
     // MODIFIES: this
@@ -93,7 +93,7 @@ public class HigherLowerPop extends Game {
             score++;
             nextCountries();
             return "Correct! " + previousCountry.getName() + " has a population of: " 
-            + addCommas(previousCountry.getPopulation()) + "\nScore: " + score + ".";
+                + addCommas(previousCountry.getPopulation()) + "\nScore: " + score + ".";
         } else if (guess.equalsIgnoreCase("h") || guess.equalsIgnoreCase("l")) { // Incorrect
             gameOver = true;
             return "Incorrect. Game over.";
@@ -121,7 +121,7 @@ public class HigherLowerPop extends Game {
     // EFFECTS: Returns string of current countries stats
     public String getCurrentStats() {
         return "----------------------------\nGiven: " + previousCountry.getName() + " - " 
-        + addCommas(previousCountry.getPopulation()) + "\nGuess: " + currentCountry.getName();
+            + addCommas(previousCountry.getPopulation()) + "\nGuess: " + currentCountry.getName();
     }
 
     // The following are getters

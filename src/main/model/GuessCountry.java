@@ -83,15 +83,15 @@ public class GuessCountry extends Game {
 
     // MODIFIES: this
     // EFFECTS: Handles user guess by either skipping country, handling incorrect guess, or handling correct guess
-    public String manageGuess(String guess) {
+    public String manageGuess(String g) {
         
         String feedback;
 
-        if (guess.equalsIgnoreCase(currentCountry.getName()) || guess.equalsIgnoreCase(currentCountry.getCountryCode())) {
+        if (g.equalsIgnoreCase(currentCountry.getName()) || g.equalsIgnoreCase(currentCountry.getCountryCode())) {
             score++;
             feedback = "\nCorrect! Current score: " + score + ".";
             nextCountry();
-        } else if (guess.equalsIgnoreCase("s")) {
+        } else if (g.equalsIgnoreCase("s")) {
             skips++;
             feedback = "\nThat country was " + currentCountry.getName() + ".";
             nextCountry();

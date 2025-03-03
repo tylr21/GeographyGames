@@ -60,9 +60,9 @@ public class TypeCountries extends Game {
         }
 
 
-        return "\nYou missed the following " + countryList.size() + " countries:"
-        + missedString + "\n ____________________________\n| Final Score: " + score + " out of " + totalCountries + ".  |\n"
-        + " ----------------------------";
+        return "\nYou missed the following " + countryList.size() + " countries:" + missedString 
+            + "\n ____________________________\n| Final Score: " + score + " out of " + totalCountries + ".  |\n"
+            + " ----------------------------";
     }
 
     // MODIFIES: this
@@ -80,12 +80,12 @@ public class TypeCountries extends Game {
     }
 
     // EFFECTS: Returns the index of the country with countryName in countryList. -1 if not found
-    public int getIndexOfCountry(String countryName) {
+    public int getIndexOfCountry(String name) {
         for (int i = 0; i < countryList.size(); i++) {
             
             Country c = countryList.get(i);
 
-            if (countryName.equalsIgnoreCase(c.getName()) || countryName.equalsIgnoreCase(c.getCountryCode().toLowerCase())) {
+            if (name.equalsIgnoreCase(c.getName()) || name.equalsIgnoreCase(c.getCountryCode().toLowerCase())) {
                 return i;
             }
         } 

@@ -11,7 +11,7 @@ public class GuessCountryRunner extends GameUI {
 
     private GuessCountry game;
 
-    // EFFECTS: Introduces game, initializes fields, and runs game
+    // EFFECTS: Initializes field and runs game
     public GuessCountryRunner(ArrayList<Country> countryList) {
         this.game = new GuessCountry(countryList);
         runGame();
