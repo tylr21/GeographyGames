@@ -16,7 +16,7 @@ public class JsonFileWriter {
     // REQUIRES: filePath is a valid relative json filePath
     // MODIFIES: given file
     // EFFECTS: Writes the given country list to the given json file
-    public static void writeCountryListToFile(String filePath, ArrayList<Country> countryList) {
+    public static void writeCountryListToFile(String filePath, ArrayList<Country> countryList) throws IOException {
         JSONArray jsonList = new JSONArray();
 
         for (Country c : countryList) {
@@ -32,33 +32,24 @@ public class JsonFileWriter {
             jsonList.put(country);
         }
 
-        try {
-            FileWriter fileWriter = new FileWriter(filePath);
-            fileWriter.write(jsonList.toString(4));
 
-            fileWriter.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        
+        FileWriter fileWriter = new FileWriter(filePath);
+        fileWriter.write(jsonList.toString(4));
+        fileWriter.close();
     }
     
     // REQUIRES: filePath is a valid relative json filePath
     // MODIFIES: given file
     // EFFECTS: Writes the given string list to the given json file
-    public static void writeStringListToFile(String filePath, ArrayList<String> stringList) {
+    public static void writeStringListToFile(String filePath, ArrayList<String> stringList) throws IOException {
         JSONArray jsonList = new JSONArray(stringList);
 
-        try {
-            FileWriter fileWriter = new FileWriter(filePath);
 
-            fileWriter.write(jsonList.toString());
+        FileWriter fileWriter = new FileWriter(filePath);
 
-            fileWriter.close();
+        fileWriter.write(jsonList.toString());
 
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        fileWriter.close();
+
     }
 }

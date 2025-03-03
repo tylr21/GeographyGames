@@ -1,5 +1,6 @@
 package ui;
 
+import java.io.IOException;
 import java.util.*;
 
 import model.Continent;
@@ -21,12 +22,12 @@ public class App {
     ArrayList<String> removedCountries = new ArrayList<String>();
 
     // EFFECTS: Calls the runApp method
-    public App() {
+    public App() throws IOException {
         runApp();
     }
 
     // EFFECTS: Runs the app: displays games/menus and handles user interaction
-    public void runApp() {
+    public void runApp() throws IOException {
 
         while (true) { // Loops until broken by Quit
 
@@ -59,7 +60,7 @@ public class App {
 
     // MODIFIES: addedCountries.json or removedCountries.json
     // EFFECTS: Saves inputted data to json file
-    public void runSaveData() {
+    public void runSaveData() throws IOException {
         while (true) {
             System.out.println(SaveData.saveOptionsString());
             System.out.println("Enter Command: ");

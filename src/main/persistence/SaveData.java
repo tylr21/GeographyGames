@@ -1,5 +1,6 @@
 package persistence;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import model.Country;
@@ -13,7 +14,7 @@ public class SaveData {
 
     // REQUIRES: choice is one of: "a", "r", "b"
     // EFFECTS: Initializes fields and calls manageChoice with choice
-    public SaveData(ArrayList<Country> addedCountries, ArrayList<String> removedCountries, String choice) {
+    public SaveData(ArrayList<Country> addedCountries, ArrayList<String> removedCountries, String choice) throws IOException {
         this.addedCountries = addedCountries;
         this.removedCountries = removedCountries;
         manageChoice(choice);
@@ -34,7 +35,7 @@ public class SaveData {
 
     // REQUIRES: c is one of: "a", "r", "b"
     // EFFECTS: Calls save method depending on given string
-    public void manageChoice(String c) {
+    public void manageChoice(String c) throws IOException {
         if (c.equals("a")) {
             saveAdded();
         } else if (c.equals("r")) {
@@ -47,13 +48,13 @@ public class SaveData {
 
     // MODIFIES: addedCountries.json
     // EFFECTS: Writes addedCountries to addedCountries.json file
-    public void saveAdded() {
+    public void saveAdded() throws IOException {
         JsonFileWriter.writeCountryListToFile("data\\addedCountries.json", addedCountries);
     }
 
     // MODIFIES: removedCountries.json
     // EFFECTS: Writes removedCountries to removedCountries.json file
-    public void saveRemoved() {
+    public void saveRemoved() throws IOException {
         JsonFileWriter.writeStringListToFile("data\\removedCountries.json", removedCountries);
     }
 

@@ -3,6 +3,7 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -18,14 +19,14 @@ public class TestSaveData {
     SaveData sd;
 
     @Before
-    public void setUp() {
+    public void setUp() throws IOException {
         addedCountries = new ArrayList<>();
         removedCountries = new ArrayList<>();
         sd = new SaveData(addedCountries, removedCountries, "b");
     }
 
     @Test
-    public void testConstructor() {
+    public void testConstructor() throws IOException {
 
         addedCountries.add(new Country("Country1", "C1", "Asia", 1, 1));
         removedCountries.add("C1");
@@ -67,7 +68,7 @@ public class TestSaveData {
     }
 
     @Test
-    public void testManageChoice() {
+    public void testManageChoice() throws IOException {
         assertEquals(0, JsonFileReader.getCountriesFromFile("data\\addedCountries.json").size());
         assertEquals(0, JsonFileReader.getStringsFromFile("data\\removedCountries.json").size());
 
@@ -133,7 +134,7 @@ public class TestSaveData {
 
 
     @Test
-    public void testSaveAdded() {
+    public void testSaveAdded() throws IOException {
         addedCountries.add(new Country("Country1", "C1", "Asia", 1, 1));
         addedCountries.add(new Country("Country2", "C2", "Africa", 2, 2));
 
@@ -159,7 +160,7 @@ public class TestSaveData {
 
 
     @Test
-    public void testSaveRemoved() {
+    public void testSaveRemoved() throws IOException {
         removedCountries.add("C1");
         removedCountries.add("C2");
 

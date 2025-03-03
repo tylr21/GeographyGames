@@ -3,6 +3,7 @@ package model;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 
@@ -14,7 +15,7 @@ import persistence.SaveData;
 public class TestJsonFileReader {
 
     @Test
-    public void testGetCountriesFromFile() {
+    public void testGetCountriesFromFile() throws IOException {
 
 
         JsonFileReader jfr = new JsonFileReader();
@@ -46,7 +47,7 @@ public class TestJsonFileReader {
     }
 
     @Test
-    public void testGetStringsFromFile() {
+    public void testGetStringsFromFile() throws IOException {
         ArrayList<String> strings = new ArrayList<String>();
 
         strings.add("a");

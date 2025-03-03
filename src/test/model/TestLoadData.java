@@ -3,6 +3,7 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -24,7 +25,7 @@ public class TestLoadData {
     ArrayList<Country> southAmerica;
 
     @Before
-    public void setUp() {
+    public void setUp() throws IOException {
         addedCountries = new ArrayList<Country>(); 
         removedCountries = new ArrayList<String>(); 
         Country country1 = new Country("Country1", "C1", "Africa", 1, 1);
@@ -151,7 +152,7 @@ public class TestLoadData {
     }
 
     @Test
-    public void testIncorrectName() {
+    public void testIncorrectName() throws IOException {
         removedCountries.add("AKHKLJBLBCEW");
 
         new SaveData(addedCountries, removedCountries, "r");
