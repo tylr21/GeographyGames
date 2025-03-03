@@ -80,7 +80,7 @@ public class HigherLowerPop extends Game {
     // MODIFIES: this
     // EFFECTS: If guess is corrrect, increments score and goes to next countries. If guess is incorrect, ends game.
     //          If guess is invalid, it returns string saying command is invalid.
-    public String manageUserGuess(String guess) {
+    public String manageGuess(String guess) {
         String correctAnswer;
 
         if (currentCountry.getPopulation() >= previousCountry.getPopulation()) {

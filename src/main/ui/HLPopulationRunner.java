@@ -32,7 +32,7 @@ public class HLPopulationRunner extends GameUI {
                 manageExits(userGuess);
                 break;
             } else {
-                System.out.println(game.manageUserGuess(userGuess));
+                System.out.println(game.manageGuess(userGuess));
             }
 
             if (game.getGameOver()) {

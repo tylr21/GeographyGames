@@ -9,7 +9,7 @@ import model.HigherLowerSize;
 public class HLSizeRunner extends GameUI {
 
     HigherLowerSize game;
-    
+
     // EFFECTS: Introduces and runs game
     public HLSizeRunner(ArrayList<Country> countryList) {
         game = new HigherLowerSize(countryList);
@@ -32,7 +32,7 @@ public class HLSizeRunner extends GameUI {
                 manageExits(userGuess);
                 break;
             } else {
-                System.out.println(game.manageUserGuess(userGuess));
+                System.out.println(game.manageGuess(userGuess));
             }
 
             if (game.getGameOver()) {

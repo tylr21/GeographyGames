@@ -103,9 +103,9 @@ public class TestHigherLowerPop {
     @Test
     public void testManageUserGuessHigher() {
 
-        assertEquals("Invalid command, please try again.", game.manageUserGuess("wlabclawcejubwal")); // Invalid command
-        assertEquals("Correct! Country2 has a population of: 200\nScore: 1.", game.manageUserGuess("h")); // Correct country
-        assertEquals("Incorrect. Game over.", game.manageUserGuess("h")); // Incorrect
+        assertEquals("Invalid command, please try again.", game.manageGuess("wlabclawcejubwal")); // Invalid command
+        assertEquals("Correct! Country2 has a population of: 200\nScore: 1.", game.manageGuess("h")); // Correct country
+        assertEquals("Incorrect. Game over.", game.manageGuess("h")); // Incorrect
 
         assertEquals(1, game.getScore());
         assertTrue(game.getGameOver());
@@ -116,10 +116,10 @@ public class TestHigherLowerPop {
     @Test
     public void testManageUserGuessLower() {
 
-        assertEquals("Invalid command, please try again.", game.manageUserGuess("wlabclawcejubwal")); // Invalid command
-        assertEquals("Correct! Country2 has a population of: 200\nScore: 1.", game.manageUserGuess("h")); // Correct country
-        assertEquals("Correct! Country3 has a population of: 3\nScore: 2.", game.manageUserGuess("L")); // Correct
-        assertEquals("Incorrect. Game over.", game.manageUserGuess("l"));
+        assertEquals("Invalid command, please try again.", game.manageGuess("wlabclawcejubwal")); // Invalid command
+        assertEquals("Correct! Country2 has a population of: 200\nScore: 1.", game.manageGuess("h")); // Correct country
+        assertEquals("Correct! Country3 has a population of: 3\nScore: 2.", game.manageGuess("L")); // Correct
+        assertEquals("Incorrect. Game over.", game.manageGuess("l"));
 
         assertEquals(2, game.getScore());
         assertTrue(game.getGameOver());

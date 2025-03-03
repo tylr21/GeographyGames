@@ -9,6 +9,8 @@ public abstract class Game {
     // EFFECTS: Prints stats at the end of the game
     public abstract String getEndScreen();
 
+    public abstract String manageGuess(String guess);
+
 
     // EFFECTS: Returns the given string centered between spaces to fill up totalSpace
     public String centerPad(String s, int totalSpace) {
@@ -31,7 +33,4 @@ public abstract class Game {
     public String addCommas(int n) {
         return String.format("%,d", n);
     }
-
-
-
 }
