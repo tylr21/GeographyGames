@@ -9,6 +9,7 @@ import model.HigherLowerSize;
 public class HLSizeRunner extends GameUI {
 
     HigherLowerSize game;
+    
     // EFFECTS: Introduces and runs game
     public HLSizeRunner(ArrayList<Country> countryList) {
         game = new HigherLowerSize(countryList);
