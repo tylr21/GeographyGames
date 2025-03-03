@@ -407,7 +407,7 @@ public class App {
         } else if (c.equals("l")) {
             new HLSizeRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("t")) {
-            new TypeCountries(makeGameCountryList(pickContinents()));
+            new TypeCountriesRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("g")) {
             new GuessCountryRunner(makeGameCountryList(pickContinents()));
         }

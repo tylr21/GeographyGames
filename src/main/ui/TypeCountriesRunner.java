@@ -6,14 +6,14 @@ import java.util.Collections;
 import model.Country;
 
 // Represents the country typing game
-public class TypeCountries extends GameUI {
+public class TypeCountriesRunner extends GameUI {
 
     private ArrayList<Country> countryList;
     private int totalCountries;
     private int score;
 
     // EFFECTS: Introduces game, initializes totalCountries & countryList, and runs game
-    public TypeCountries(ArrayList<Country> countryList) {
+    public TypeCountriesRunner(ArrayList<Country> countryList) {
         this.totalCountries = countryList.size();
         this.countryList = countryList;
         this.score = 0;
