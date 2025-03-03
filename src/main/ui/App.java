@@ -404,9 +404,9 @@ public class App {
     // EFFECTS: Runs a game according to the given string
     public void manageGameSelectorChoice(String c) {
         if (c.equals("p")) {
-            new HLPopulationRunner(makeGameCountryList(pickContinents()));
+            new HLRunner(makeGameCountryList(pickContinents()), "Population");
         } else if (c.equals("l")) {
-            new HLSizeRunner(makeGameCountryList(pickContinents()));
+            new HLRunner(makeGameCountryList(pickContinents()), "Size");
         } else if (c.equals("t")) {
             new TypeCountriesRunner(makeGameCountryList(pickContinents()));
         } else if (c.equals("g")) {

@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-public class HigherLowerPop extends Game {
+public class HigherLowerPop extends Game implements HigherLower {
 
     private ArrayList<Country> countryList;
     private int score;

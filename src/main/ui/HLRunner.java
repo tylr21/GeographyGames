@@ -3,31 +3,37 @@ package ui;
 import java.util.ArrayList;
 
 import model.Country;
+import model.HigherLower;
 import model.HigherLowerPop;
+import model.HigherLowerSize;
 
-// Represents the higher/lower game with population
-public class HLPopulationRunner extends GameUI {
+// Represents the higher/lower game with country size
+public class HLRunner extends GameUI {
 
-    private HigherLowerPop game;
+    HigherLower game;
 
     // EFFECTS: Introduces and runs game
-    public HLPopulationRunner(ArrayList<Country> countryList) {
-        game = new HigherLowerPop(countryList);
+    public HLRunner(ArrayList<Country> countryList, String gameChoice) {
+        if (gameChoice.equals("Population")) {
+            game = new HigherLowerPop(countryList);
+        } else {
+            game = new HigherLowerSize(countryList);
+        }
         System.out.println(game.getIntroduceGameString());
         runGame();
     }
 
-    // MODIFIES: this
-    // EFFECTS: Runs the higher/lower game with population
+    // EFFECTS: Runs the higher/lower game with given metric
     @Override
     public void runGame() {
 
+
+
         while (true) {
-
+            
             System.out.println(game.getCurrentStats());
-
             String userGuess = getUserInput();
-
+            
             if (userGuess.equals("q") || userGuess.equals("e")) {
                 manageExits(userGuess);
                 break;
@@ -47,7 +53,6 @@ public class HLPopulationRunner extends GameUI {
         }
     }
 
-    
     @Override
     public void printEndScreen() {
         System.out.println("\n" + game.getEndScreen());
