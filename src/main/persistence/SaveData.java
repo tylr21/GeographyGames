@@ -14,9 +14,9 @@ public class SaveData {
 
     // REQUIRES: choice is one of: "a", "r", "b"
     // EFFECTS: Initializes fields and calls manageChoice with choice
-    public SaveData(ArrayList<Country> addedCountries, ArrayList<String> removedCountries, String choice) throws IOException {
-        this.addedCountries = addedCountries;
-        this.removedCountries = removedCountries;
+    public SaveData(ArrayList<Country> added, ArrayList<String> removed, String choice) throws IOException {
+        this.addedCountries = added;
+        this.removedCountries = removed;
         manageChoice(choice);
     }
 
