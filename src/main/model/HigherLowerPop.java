@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents the model for the HigherLowerPop game
 public class HigherLowerPop extends Game implements HigherLower {
 
     private ArrayList<Country> countryList;

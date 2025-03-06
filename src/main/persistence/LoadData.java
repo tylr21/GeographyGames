@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import model.Country;
 
+// Manages loading data
 public class LoadData {
 
     ArrayList<Country> africa;

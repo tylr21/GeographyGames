@@ -1,5 +1,6 @@
 package model;
 
+// Represents the abstract class for all games
 public abstract class Game {
     
 

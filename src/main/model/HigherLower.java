@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents the interface for both higher/lower games
 public interface HigherLower {
 
     // EFFECTS: Returns string of the game introduction

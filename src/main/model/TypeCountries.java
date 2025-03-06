@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 
+// Represents the model for the TypeCountries game
 public class TypeCountries extends Game {
 
     private ArrayList<Country> countryList;

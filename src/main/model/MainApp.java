@@ -84,7 +84,6 @@ public class MainApp {
 
     // EFFECTS: Returns a string of all countries and their fields
     public String getViewCountriesString() {
-        ArrayList<Country> allCountries = getAllCountries();
         
         StringBuilder result = new StringBuilder();
         String separator = "-";
@@ -98,7 +97,7 @@ public class MainApp {
         result.append(separator.repeat(119) + "\n");
  
         int i = 1;
-        for (Country country : allCountries) {
+        for (Country country : getAllCountries()) {
             String numString = i + ".";
             result.append(
                     centerPad(numString, 4)

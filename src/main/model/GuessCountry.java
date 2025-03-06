@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents the model for the GuessCountry game
 public class GuessCountry extends Game {
     private ArrayList<Country> countryList;
     private int score;
