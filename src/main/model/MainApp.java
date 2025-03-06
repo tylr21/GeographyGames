@@ -2,13 +2,6 @@ package model;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
-
-import persistence.LoadData;
-import persistence.SaveData;
-import ui.GuessCountryRunner;
-import ui.HLRunner;
-import ui.TypeCountriesRunner;
 
 public class MainApp {
     
@@ -117,7 +110,7 @@ public class MainApp {
     }
 
     // EFFECTS: Returns string of the game select menu screen
-    public String getGameSelectMenu() {
+    public String getGameSelectMenuString() {
         return null;
     }
 
@@ -159,5 +152,39 @@ public class MainApp {
     // EFFECTS: If c is a valid loadData command, loads data from file and returns true. Otherwise, returns false.
     public Boolean loadData(String c) {
         return false;
+    }
+
+
+    // The following are all getters, only used in testing.
+    public Continent getAfrica() {
+        return africa;
+    }
+
+    public Continent getAsia() {
+        return asia;
+    }
+
+    public Continent getEurope() {
+        return europe;
+    }
+
+    public Continent getNorthAmerica() {
+        return northAmerica;
+    }
+
+    public Continent getOceania() {
+        return oceania;
+    }
+
+    public Continent getSouthAmerica() {
+        return southAmerica;
+    }
+
+    public ArrayList<Country> getAddedCountries() {
+        return addedCountries;
+    }
+
+    public ArrayList<String> getRemovedCountries() {
+        return removedCountries;
     }
 }
