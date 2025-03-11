@@ -28,11 +28,8 @@ public class App {
             String mmChoice = runMainMenu();
 
             if (mmChoice.equals("g")) {  // Select game
-                String game = runGameSelector().toLowerCase();
-                System.out.println(app.getContinentMenuString());
-                String numberInput = Integer.toString(getUserIntInput());
-                app.manageGameSelectorChoice(game, app.pickContinents(numberInput));
-    
+                manageChoiceG();
+
             } else if (mmChoice.equals("a")) { // Add country
     
                 app.addCountry(getUserCountry());
@@ -193,5 +190,13 @@ public class App {
             }
             System.out.print("Not a number, please try again: ");
         }
+    }
+
+    // EFFECTS: Runs game select menu and runs game based off of choice
+    public void manageChoiceG() {
+        String game = runGameSelector().toLowerCase();
+        System.out.println(app.getContinentMenuString());
+        String numberInput = Integer.toString(getUserIntInput());
+        app.manageGameSelectorChoice(game, app.pickContinents(numberInput));
     }
 }
