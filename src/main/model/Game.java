@@ -2,10 +2,6 @@ package model;
 
 // Represents the abstract class for all games
 public abstract class Game {
-    
-
-    // EFFECTS: Returns string of the game introduction
-    public abstract String getIntroduceGameString();
 
     // EFFECTS: Prints stats at the end of the game
     public abstract String getEndScreen();

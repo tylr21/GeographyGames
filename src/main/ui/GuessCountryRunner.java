@@ -22,7 +22,7 @@ public class GuessCountryRunner extends GameUI {
     @Override
     public void runGame() {
 
-        System.out.println(game.getIntroduceGameString());
+        printGameIntroduction();
 
         while (true) {
 
@@ -46,6 +46,31 @@ public class GuessCountryRunner extends GameUI {
             }
         }
     }
+
+    // EFFECTS: Returns string of the game introduction
+    public void printGameIntroduction() {
+        System.out.println(
+                  " ___________________________________________________________________________\n"
+                + "|                            Guess Country                                  |\n"
+                + "|                          _________________                                |\n"
+                + "|                                                                           |\n"
+                + "|  RULES:                                                                   |\n"
+                + "|     - You will be given a countries continent, landmass (km^2), and       |\n"
+                + "|       population                                                          |\n"
+                + "|     - Guess which country it is by typing its name/country code           |\n"
+                + "|                                                                           |\n"
+                + "|                         ___________________                               |\n"
+                + "|  CONTROLS:                                                                |\n"
+                + "|     - S: Skip country                                                     |\n"
+                + "|     - Q: Quit game                                                        |\n"
+                + "|     - E: Exit program                                                     |\n"
+                + "|                                                                           |\n"
+                + "_____________________________________________________________________________");
+    }
+
+
+
+
 
     // EFFECTS: Shows end of game stats and continues back to main menu
     public void printEndScreen() {

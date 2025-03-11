@@ -5,9 +5,6 @@ import java.util.ArrayList;
 // Represents the interface for both higher/lower games
 public interface HigherLower {
 
-    // EFFECTS: Returns string of the game introduction
-    public String getIntroduceGameString();
-
     // EFFECTS: Returns string of stats at the end of the game
     public String getEndScreen();
 

@@ -46,32 +46,6 @@ public class TestHigherLowerSize {
         assertEquals(c2, game.getCurrentCountry());
     }
 
-    @Test
-    public void testGetIntroduceGameString() {
-        String expected = 
-              " ___________________________________________________________________________\n"
-            + "|                         Higher/Lower - Size                               |\n"
-            + "|                          _________________                                |\n"
-            + "|                                                                           |\n"
-            + "|  RULES:                                                                   |\n"
-            + "|     - 2 countries will be provided. One will have the size (km^2) shown.  |\n"
-            + "|       You will guess whether the 2nd country has Higher (H) or            |\n"
-            + "|       Lower (L) size than the given country.                              |\n"
-            + "|     - If you are correct, your score is incremented by 1                  |\n"
-            + "|     - If you are incorrect, the game ends                                 |\n"
-            + "|                                                                           |\n"
-            + "|                         ___________________                               |\n"
-            + "|  CONTROLS:                                                                |\n"
-            + "|     - H: Higher                                                           |\n"
-            + "|     - L: Lower                                                            |\n"
-            + "|                                                                           |\n"
-            + "|     - Q: Quit game                                                        |\n"
-            + "|     - E: Exit program                                                     |\n"
-            + "|                                                                           |\n"
-            + "_____________________________________________________________________________";
-
-        assertEquals(expected, game.getIntroduceGameString());
-    }
 
     @Test
     public void testGetEndScreen() {

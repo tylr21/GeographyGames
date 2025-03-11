@@ -42,28 +42,6 @@ public class TestTypeCountries {
     }
 
     @Test
-    public void testGetIntroduceGameString() {
-        String expected = " ___________________________________________________________________________\n"
-                        + "|                            Type Countries                                 |\n"
-                        + "|                          _________________                                |\n"
-                        + "|                                                                           |\n"
-                        + "|  RULES:                                                                   |\n"
-                        + "|     - From the continents you provided, type as many of the country name  |\n"
-                        + "|       or country codes that you know                                      |\n"
-                        + "|     - The game ends when you give up or type the name of every country    |\n"
-                        + "|       in the continents you provided                                      |\n"
-                        + "|                                                                           |\n"
-                        + "|                         ___________________                               |\n"
-                        + "|  CONTROLS:                                                                |\n"
-                        + "|     - Q: Quit game                                                        |\n"
-                        + "|     - E: Exit program                                                     |\n"
-                        + "|___________________________________________________________________________|\n"
-                        + "Begin typing!";
-        
-        assertEquals(expected, game.getIntroduceGameString());
-    }
-
-    @Test
     public void testGetEndScreen() {
         String expected = "\nYou missed the following " + 4 + " countries:" 
         + "\n1. Country1" + "\n2. Country2" + "\n3. Country3" + "\n4. Country4"

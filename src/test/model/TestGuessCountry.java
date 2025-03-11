@@ -44,28 +44,6 @@ public class TestGuessCountry {
     }
 
     @Test
-    public void testGetIntroduceGameString() {
-        String expectedString = 
-                  " ___________________________________________________________________________\n"
-                + "|                            Guess Country                                  |\n"
-                + "|                          _________________                                |\n"
-                + "|                                                                           |\n"
-                + "|  RULES:                                                                   |\n"
-                + "|     - You will be given a countries continent, landmass (km^2), and       |\n"
-                + "|       population                                                          |\n"
-                + "|     - Guess which country it is by typing its name/country code           |\n"
-                + "|                                                                           |\n"
-                + "|                         ___________________                               |\n"
-                + "|  CONTROLS:                                                                |\n"
-                + "|     - S: Skip country                                                     |\n"
-                + "|     - Q: Quit game                                                        |\n"
-                + "|     - E: Exit program                                                     |\n"
-                + "|                                                                           |\n"
-                + "_____________________________________________________________________________";
-        assertEquals(expectedString, game.getIntroduceGameString());
-    }
-
-    @Test
     public void testGetEndScreen() {
         String expectedString = 
                 " __________________________________\n"

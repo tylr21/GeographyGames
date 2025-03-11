@@ -22,26 +22,7 @@ public class GuessCountry extends Game {
         this.currentCountry = countryList.get(0);
     }
 
-    // EFFECTS: Returns string of the game introduction
-    @Override
-    public String getIntroduceGameString() {
-        return " ___________________________________________________________________________\n"
-                + "|                            Guess Country                                  |\n"
-                + "|                          _________________                                |\n"
-                + "|                                                                           |\n"
-                + "|  RULES:                                                                   |\n"
-                + "|     - You will be given a countries continent, landmass (km^2), and       |\n"
-                + "|       population                                                          |\n"
-                + "|     - Guess which country it is by typing its name/country code           |\n"
-                + "|                                                                           |\n"
-                + "|                         ___________________                               |\n"
-                + "|  CONTROLS:                                                                |\n"
-                + "|     - S: Skip country                                                     |\n"
-                + "|     - Q: Quit game                                                        |\n"
-                + "|     - E: Exit program                                                     |\n"
-                + "|                                                                           |\n"
-                + "_____________________________________________________________________________";
-    }
+
 
 
     // EFFECTS: Returns end screen stats screen

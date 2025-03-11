@@ -19,27 +19,6 @@ public class TypeCountries extends Game {
     }
 
 
-    // EFFECTS: Returns string of the game introduction
-    @Override
-    public String getIntroduceGameString() {
-        return    " ___________________________________________________________________________\n"
-                + "|                            Type Countries                                 |\n"
-                + "|                          _________________                                |\n"
-                + "|                                                                           |\n"
-                + "|  RULES:                                                                   |\n"
-                + "|     - From the continents you provided, type as many of the country name  |\n"
-                + "|       or country codes that you know                                      |\n"
-                + "|     - The game ends when you give up or type the name of every country    |\n"
-                + "|       in the continents you provided                                      |\n"
-                + "|                                                                           |\n"
-                + "|                         ___________________                               |\n"
-                + "|  CONTROLS:                                                                |\n"
-                + "|     - Q: Quit game                                                        |\n"
-                + "|     - E: Exit program                                                     |\n"
-                + "|___________________________________________________________________________|\n"
-                + "Begin typing!";
-    }
-
     // EFFECTS: Returns string of stats at the end of the game
     @Override
     public String getEndScreen() {

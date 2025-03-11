@@ -10,6 +10,7 @@ import ui.GuessCountryRunner;
 import ui.HLRunner;
 import ui.TypeCountriesRunner;
 
+// Represents the model that correlates to the App class in the UI package
 public class MainApp {
     
     Continent africa;
@@ -269,7 +270,7 @@ public class MainApp {
         return false;
     }
 
-    
+
     // ----------*** Validity checkers ***----------
 
     // EFFECTS: Returns true if command is a valid command in the game select menu
