@@ -146,7 +146,8 @@ public class App {
     public String runMainMenu() {
         
         while (true) {
-            System.out.println(app.getMainMenuString() + "\n\nEnter Command: ");
+            printMainMenu();
+            System.out.println("\n\nEnter Command: ");
             String userCommand = getUserInput().toLowerCase();
 
             if (app.isValidMainMenuCommand(userCommand)) {
@@ -161,8 +162,8 @@ public class App {
     public String runGameSelector() {
 
         while (true) {
-            System.out.println(app.getGameSelectMenuString() + "\n");
-            System.out.print("Enter Command: ");
+            printGameSelectMenuString();
+            System.out.print("\nEnter Command: ");
             String userCommand = getUserInput().toLowerCase();
 
             if (app.isValidGameCommand(userCommand)) {
@@ -195,8 +196,63 @@ public class App {
     // EFFECTS: Runs game select menu and runs game based off of choice
     public void manageChoiceG() {
         String game = runGameSelector().toLowerCase();
-        System.out.println(app.getContinentMenuString());
+        printContinentMenuString();
         String numberInput = Integer.toString(getUserIntInput());
         app.manageGameSelectorChoice(game, app.pickContinents(numberInput));
     }
+
+    // EFFECTS: Returns string of the main menu screen
+    public void printMainMenu() {
+        System.out.println(
+                  " ___________________________\n"
+                + "|        MAIN MENU          |\n"
+                + "|       ___________         |\n"
+                + "|    'G' - Select Game      |\n"
+                + "|    'A' - Add Country      |\n"
+                + "|    'R' - Remove Country   |\n"
+                + "|    'V' - View Countries   |\n"
+                + "|___________________________|\n"
+                + "|    'S' - Save Data        |\n"
+                + "|    'L' - Load Data        |\n"
+                + "|    'E' - Exit Program     |\n"
+                + "|___________________________|");
+    }
+
+    
+    // EFFECTS: Returns string of the game select menu screen
+    public void printGameSelectMenuString() {
+        System.out.println(
+                  " ________________________________________\n"
+                + "|               SELECT GAME              |\n"
+                + "|             ______________             |\n"
+                + "|        'P' - Higher/Lower Populations  |\n"
+                + "|        'L' - Higher/Lower Landmass     |\n"
+                + "|        'T' - Type Countries            |\n"
+                + "|        'G' - Guessing Game             |\n"
+                + "|        'R' - Return to Main Menu       |\n"
+                + "|________________________________________|");
+    }
+
+
+    // EFFECTS: Returns string of the continent menu screen
+    public void printContinentMenuString() {
+        System.out.println(
+              " _______________________________________\n"
+            + "|          Select Continents            |\n"
+            + "|          _________________            |\n"
+            + "|                                       |\n"
+            + "|    0 - All Countries                  |\n"
+            + "|    1 - North America                  |\n"
+            + "|    2 - South America                  |\n"
+            + "|    3 - Europe                         |\n"
+            + "|    4 - Africa                         |\n"
+            + "|    5 - Asia                           |\n"
+            + "|    6 - Oceania                        |\n"
+            + "|_______________________________________|\n"
+            + "To select continents, type the numbers of the continents you want.\n"
+            + "Ex. For Europe and Africa, type 34\n");
+    }
+
+
+
 }

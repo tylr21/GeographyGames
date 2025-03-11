@@ -318,61 +318,6 @@ public class TestMainApp {
     }
 
 
-    @Test 
-    public void testGetContinentMenuString() {
-        String expected = " _______________________________________\n"
-                        + "|          Select Continents            |\n"
-                        + "|          _________________            |\n"
-                        + "|                                       |\n"
-                        + "|    0 - All Countries                  |\n"
-                        + "|    1 - North America                  |\n"
-                        + "|    2 - South America                  |\n"
-                        + "|    3 - Europe                         |\n"
-                        + "|    4 - Africa                         |\n"
-                        + "|    5 - Asia                           |\n"
-                        + "|    6 - Oceania                        |\n"
-                        + "|_______________________________________|\n"
-                        + "To select continents, type the numbers of the continents you want.\n"
-                        + "Ex. For Europe and Africa, type 34\n";
-
-            assertEquals(expected, app.getContinentMenuString());
-    }
-
-
-    @Test
-    public void testGetMainMenuString() {
-        String expected = " ___________________________\n"
-                        + "|        MAIN MENU          |\n"
-                        + "|       ___________         |\n"
-                        + "|    'G' - Select Game      |\n"
-                        + "|    'A' - Add Country      |\n"
-                        + "|    'R' - Remove Country   |\n"
-                        + "|    'V' - View Countries   |\n"
-                        + "|___________________________|\n"
-                        + "|    'S' - Save Data        |\n"
-                        + "|    'L' - Load Data        |\n"
-                        + "|    'E' - Exit Program     |\n"
-                        + "|___________________________|";
-        
-        assertEquals(expected, app.getMainMenuString());
-    }
-
-    @Test 
-    public void testGetGameSelectMenuString() {
-        String expected = " ________________________________________\n"
-                        + "|               SELECT GAME              |\n"
-                        + "|             ______________             |\n"
-                        + "|        'P' - Higher/Lower Populations  |\n"
-                        + "|        'L' - Higher/Lower Landmass     |\n"
-                        + "|        'T' - Type Countries            |\n"
-                        + "|        'G' - Guessing Game             |\n"
-                        + "|        'R' - Return to Main Menu       |\n"
-                        + "|________________________________________|";
-        
-        assertEquals(expected, app.getGameSelectMenuString());
-    }
-
-
     @Test
     public void testIsValidGameCommand() {
         assertTrue(app.isValidGameCommand("p"));

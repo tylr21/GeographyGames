@@ -269,58 +269,7 @@ public class MainApp {
         return false;
     }
 
-
-    // ----------*** Menu getters ***----------
-
-    // EFFECTS: Returns string of the continent menu screen
-    public String getContinentMenuString() {
-        return " _______________________________________\n"
-            + "|          Select Continents            |\n"
-            + "|          _________________            |\n"
-            + "|                                       |\n"
-            + "|    0 - All Countries                  |\n"
-            + "|    1 - North America                  |\n"
-            + "|    2 - South America                  |\n"
-            + "|    3 - Europe                         |\n"
-            + "|    4 - Africa                         |\n"
-            + "|    5 - Asia                           |\n"
-            + "|    6 - Oceania                        |\n"
-            + "|_______________________________________|\n"
-            + "To select continents, type the numbers of the continents you want.\n"
-            + "Ex. For Europe and Africa, type 34\n";
-    }
-
-    // EFFECTS: Returns string of the main menu screen
-    public String getMainMenuString() {
-        return    " ___________________________\n"
-                + "|        MAIN MENU          |\n"
-                + "|       ___________         |\n"
-                + "|    'G' - Select Game      |\n"
-                + "|    'A' - Add Country      |\n"
-                + "|    'R' - Remove Country   |\n"
-                + "|    'V' - View Countries   |\n"
-                + "|___________________________|\n"
-                + "|    'S' - Save Data        |\n"
-                + "|    'L' - Load Data        |\n"
-                + "|    'E' - Exit Program     |\n"
-                + "|___________________________|";
-    }
-
-    // EFFECTS: Returns string of the game select menu screen
-    public String getGameSelectMenuString() {
-        return    " ________________________________________\n"
-                + "|               SELECT GAME              |\n"
-                + "|             ______________             |\n"
-                + "|        'P' - Higher/Lower Populations  |\n"
-                + "|        'L' - Higher/Lower Landmass     |\n"
-                + "|        'T' - Type Countries            |\n"
-                + "|        'G' - Guessing Game             |\n"
-                + "|        'R' - Return to Main Menu       |\n"
-                + "|________________________________________|";
-    }
-
-
-
+    
     // ----------*** Validity checkers ***----------
 
     // EFFECTS: Returns true if command is a valid command in the game select menu
