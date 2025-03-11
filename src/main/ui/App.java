@@ -147,7 +147,7 @@ public class App {
         
         while (true) {
             printMainMenu();
-            System.out.println("\n\nEnter Command: ");
+            System.out.print("\nEnter Command: ");
             String userCommand = getUserInput().toLowerCase();
 
             if (app.isValidMainMenuCommand(userCommand)) {
@@ -196,9 +196,11 @@ public class App {
     // EFFECTS: Runs game select menu and runs game based off of choice
     public void manageChoiceG() {
         String game = runGameSelector().toLowerCase();
-        printContinentMenuString();
-        String numberInput = Integer.toString(getUserIntInput());
-        app.manageGameSelectorChoice(game, app.pickContinents(numberInput));
+        if (!game.equals("r")) {
+            printContinentMenuString();
+            String numberInput = Integer.toString(getUserIntInput());
+            app.manageGameSelectorChoice(game, app.pickContinents(numberInput));
+        }
     }
 
     // EFFECTS: Returns string of the main menu screen
