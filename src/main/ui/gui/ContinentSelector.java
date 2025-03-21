@@ -55,6 +55,7 @@ public class ContinentSelector implements ActionListener {
         GUI.resetFrame(frame);
     }
 
+    // MODIFIES: this
     // EFFECTS: Initializes and sets up mainPanel
     private void setUpMainPanel() {
         mainPanel = new JPanel(new GridLayout(0, 1));
@@ -77,7 +78,7 @@ public class ContinentSelector implements ActionListener {
         mainPanel.add(next);
     }
 
-
+    // MODIFIES: this
     // EFFECTS: Initializes and sets up checkboxes
     public void setUpCheckBoxes() {
 
@@ -98,6 +99,8 @@ public class ContinentSelector implements ActionListener {
         }
     }
 
+
+        // MODIFIES: this
     // EFFECTS: Initializes and sets up next button
     public void setUpNextButton() {
         next = new JButton("Continue");
@@ -106,7 +109,7 @@ public class ContinentSelector implements ActionListener {
     }
 
 
-
+    // MODIFIES: this
     // EFFECTS: For each checkbox that is checked, adds the respective continent name to continentList 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -119,6 +122,7 @@ public class ContinentSelector implements ActionListener {
         } 
     }
 
+    // MODIFIES: this
     // EFFECTS: For each checkbox that is checked, adds the respective continent name to continentList (Helper)
     private void addContinentNames() {
         if (all.isSelected()) {

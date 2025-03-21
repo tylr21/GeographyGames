@@ -38,7 +38,7 @@ public class ViewCountryMenu {
         
     }
 
-
+    // MODIFIES: this
     // EFFECTS: Initializes the scroll pane 
     public void makeTable() {
         String[] columns = {"ID", "Name", "Country Code", "Continent", "Population", "Size"};

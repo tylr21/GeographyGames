@@ -67,6 +67,8 @@ public class AddCountryMenu implements ActionListener {
         GUI.resetFrame(frame);
     }
 
+
+    // MODIFIES: this
     // EFFECTS: Initializes the submit button panel
     private void setUpSubmitPanel() {
         submit = new JButton("Submit");
@@ -80,6 +82,7 @@ public class AddCountryMenu implements ActionListener {
     }
 
 
+    // MODIFIES: this
     // EFFECTS: Initializes infoPanel and adds the labels/input boxes
     private void setUpInfoPanel() {
 
@@ -112,7 +115,7 @@ public class AddCountryMenu implements ActionListener {
         infoPanel.add(size);
     }
 
-
+    // MODIFIES: this
     // EFFECTS: Adds country if fields are correctly filled in and updates feedback label
     @Override
     public void actionPerformed(ActionEvent e) {

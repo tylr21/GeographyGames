@@ -64,7 +64,7 @@ public class RemoveCountry implements ActionListener {
         GUI.resetFrame(frame);
     }
 
-
+    // MODIFIES: this
     // EFFECTS: Initializes panel and mainPanel
     public void setUpPanels() {
         panel = new JPanel(new BorderLayout());
@@ -75,6 +75,7 @@ public class RemoveCountry implements ActionListener {
         mainPanel.setBackground(GUI.BGCOLOR);
     }
 
+    // MODIFIES: this
     // EFFECTS: Initializes labels
     public void setUpLabels() {
         feedback = new JLabel("Feedback: ");
@@ -84,7 +85,7 @@ public class RemoveCountry implements ActionListener {
         instructions.setFont(new Font("Consolas", Font.PLAIN, 40));
     }
 
-
+    // MODIFIES: this
     // EFFECTS: Removes country if it exists and updates feedback label
     @Override
     public void actionPerformed(ActionEvent e) {
