@@ -38,3 +38,12 @@ In 10th grade, I was given a homework assignment in my history class to memorize
 - I want to have the option to load my added countries
 - I want to have the option to save my removed countries
 - I want to have the option to load my removed countries
+
+
+# Instructions for End User
+
+- You can generate the first required action related to the user story "add a country object to the list of countries in the game" by clicking on the "Add Country" button in the main menu and filling in the fields required. 
+- You can generate the second required action related to the user story "remove a country by name from the list of countries" by clicking on the "Remove Country" button in the main menu and typing the country's name
+- You can locate my visual component by completing a game. It will display various images depending on how well you score in the game.
+- You can save the state of my application by clicking on the "Save Data" button in the main menu.
+- You can reload the state of my application by clicking on the "Load Data" button in the Main Menu
