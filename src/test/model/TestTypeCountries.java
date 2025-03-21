@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -89,5 +90,20 @@ public class TestTypeCountries {
         
         game.manageGuess("country4");
         assertTrue(game.gameOver());
+    }
+
+    @Test
+    public void testGetMissedCountries() {
+        ArrayList<String> expected = new ArrayList<>();
+        
+        Collections.addAll(expected, "Country1", "Country2", "Country3", "Country4");
+
+        assertEquals(expected, game.getMissedCountries());
+
+
+        expected.remove("Country1");
+        game.manageGuess("Country1");
+
+        assertEquals(expected, game.getMissedCountries());
     }
 }
