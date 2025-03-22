@@ -239,20 +239,20 @@ public class App {
     // EFFECTS: Returns string of the continent menu screen
     public void printContinentMenuString() {
         System.out.println(
-              " _______________________________________\n"
-            + "|          Select Continents            |\n"
-            + "|          _________________            |\n"
-            + "|                                       |\n"
-            + "|    0 - All Countries                  |\n"
-            + "|    1 - North America                  |\n"
-            + "|    2 - South America                  |\n"
-            + "|    3 - Europe                         |\n"
-            + "|    4 - Africa                         |\n"
-            + "|    5 - Asia                           |\n"
-            + "|    6 - Oceania                        |\n"
-            + "|_______________________________________|\n"
-            + "To select continents, type the numbers of the continents you want.\n"
-            + "Ex. For Europe and Africa, type 34\n");
+                " _______________________________________\n"
+                + "|          Select Continents            |\n"
+                + "|          _________________            |\n"
+                + "|                                       |\n"
+                + "|    0 - All Countries                  |\n"
+                + "|    1 - North America                  |\n"
+                + "|    2 - South America                  |\n"
+                + "|    3 - Europe                         |\n"
+                + "|    4 - Africa                         |\n"
+                + "|    5 - Asia                           |\n"
+                + "|    6 - Oceania                        |\n"
+                + "|_______________________________________|\n"
+                + "To select continents, type the numbers of the continents you want.\n"
+                + "Ex. For Europe and Africa, type 34\n");
     }
 
 

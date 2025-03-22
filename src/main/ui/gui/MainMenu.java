@@ -23,7 +23,7 @@ public class MainMenu {
     // REQUIRES: frame != null
     // EFFECTS: Creates MainMenu GUI
     public MainMenu(JFrame frame, MainApp app) {
-                this.frame = frame;
+        this.frame = frame;
         this.app = app;
 
 

@@ -230,7 +230,7 @@ public class HLSizeGUI implements ActionListener {
     // EFFECTS: Returns string for previous country button
     public String getPreviousCountryString() {
         return game.getPreviousCountry().getName() + " - " 
-        + String.format("%,d", game.getPreviousCountry().getSize());
+            + String.format("%,d", game.getPreviousCountry().getSize());
     }
 
 

@@ -13,7 +13,7 @@ import model.MainApp;
 // Represents the guessing game in the GUI
 public class GuessingGameGUI implements ActionListener {
     
-        JFrame frame;
+    JFrame frame;
     MainApp app;
     GuessCountry game;
 

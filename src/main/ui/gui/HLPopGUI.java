@@ -14,7 +14,7 @@ import model.MainApp;
 
 
 // Represents the higher/lower population game in the GUI
-public class HLPopGUI implements ActionListener{
+public class HLPopGUI implements ActionListener {
     
     // Main fields
     JFrame frame;
@@ -229,7 +229,7 @@ public class HLPopGUI implements ActionListener{
     // EFFECTS: Returns string for previous country button
     public String getPreviousCountryString() {
         return game.getPreviousCountry().getName() + " - " 
-        + String.format("%,d", game.getPreviousCountry().getPopulation());
+            + String.format("%,d", game.getPreviousCountry().getPopulation());
     }
 
 
