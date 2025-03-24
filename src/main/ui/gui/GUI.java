@@ -3,7 +3,12 @@ package ui.gui;
 import java.awt.*;
 import java.util.ArrayList;
 import javax.swing.*;
+
+import model.EventLog;
+import model.Event;
 import model.MainApp;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 // Represents the GUI
 public class GUI {
@@ -19,9 +24,20 @@ public class GUI {
     // EFFECTS: Sets up the frame then runs the Main Menu
     public GUI() {
         app = new MainApp();
-
         frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+                printLog();
+                System.exit(0);
+            }
+        });
+
+
+
         frame.setTitle("Geography Games");
         frame.setSize(700, 700);
         frame.setResizable(false);
@@ -81,5 +97,14 @@ public class GUI {
         ImageIcon originalIcon = new ImageIcon(imagePath);
         Image scaledImage = originalIcon.getImage().getScaledInstance(500, 200, Image.SCALE_SMOOTH);
         return new ImageIcon(scaledImage);
+    }
+
+    // EFFECTS: Prints logged events to terminal
+    public void printLog() {
+        System.out.println("------END LOG------\n");
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+            System.out.println();
+        }
     }
 }

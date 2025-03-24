@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.*;
 
 import model.Country;
+import model.Event;
+import model.EventLog;
 import model.MainApp;
 import persistence.LoadData;
 import persistence.SaveData;
@@ -46,9 +48,11 @@ public class App {
             } else if (mmChoice.equals("l")) { // Load data
                 runLoadData();
             } else if (mmChoice.equals("e")) { // Quit
-                System.exit(0);
+                break;
             }
         }
+
+        printLog();
     }
 
 
@@ -255,6 +259,13 @@ public class App {
                 + "Ex. For Europe and Africa, type 34\n");
     }
 
-
+    // EFFECTS: Prints logged events to terminal
+    public void printLog() {
+        System.out.println("------END LOG------\n");
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+            System.out.println();
+        }
+    }
 
 }
