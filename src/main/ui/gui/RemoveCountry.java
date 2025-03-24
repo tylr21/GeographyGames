@@ -14,20 +14,18 @@ import model.MainApp;
 // Represents the remove country menu in the GUI
 public class RemoveCountry implements ActionListener {
     
-    JFrame frame;
-    MainApp app;
-    JPanel panel;
-    JPanel mainPanel;
+    private MainApp app;
+    private JPanel panel;
+    private JPanel mainPanel;
 
-    JLabel feedback;
-    JLabel instructions;
+    private JLabel feedback;
+    private JLabel instructions;
 
-    JTextField textBox;
+    private JTextField textBox;
 
     // REQUIRES: frame != null
     // EFFECTS: Creates GUI for the remove country menu
     public RemoveCountry(JFrame frame, MainApp app) {
-        this.frame = frame;
         this.app = app;
         frame.getContentPane().removeAll();
 

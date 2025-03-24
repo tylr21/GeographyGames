@@ -13,7 +13,7 @@ import persistence.SaveData;
 // Represents the user interface, combines all of the code to have the menus and games
 public class App {
     
-    MainApp app;
+    private MainApp app;
 
     // EFFECTS: Calls the runApp method
     public App() throws IOException {

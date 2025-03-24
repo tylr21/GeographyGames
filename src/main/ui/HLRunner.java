@@ -10,7 +10,7 @@ import model.HigherLowerSize;
 // Represents the higher/lower game with country size
 public class HLRunner extends GameUI {
 
-    HigherLower game;
+    private HigherLower game;
 
     // EFFECTS: Introduces and runs game
     public HLRunner(ArrayList<Country> countryList, String gameChoice) {

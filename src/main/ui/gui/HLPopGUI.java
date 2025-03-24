@@ -17,26 +17,24 @@ import model.MainApp;
 public class HLPopGUI implements ActionListener {
     
     // Main fields
-    JFrame frame;
-    JPanel mainPanel; 
-    JPanel returnPanel;
-    JPanel infoPanel;
-    JLabel score;
-    JButton option1;
-    JButton option2;
-    JButton endGame;
-    JButton returnToMM;
+    private JFrame frame;
+    private JPanel mainPanel; 
+    private JPanel returnPanel;
+    private JPanel infoPanel;
+    private JLabel score;
+    private JButton option1;
+    private JButton option2;
+    private JButton endGame;
+    private JButton returnToMM;
 
-    JButton currentCountryButton; // Either option1 or option2, is set to the button that has currentCountry (no stats)
+    private JButton currentCountryButton; // Either option1 or option2, is set to the button that has currentCountry (no stats)
 
-    MainApp app;
-    HigherLower game; 
-    ArrayList<String> continents;
-
-
+    private MainApp app;
+    private HigherLower game; 
+    
     // Endscreen fields
-    JPanel panel;
-    JLabel reaction;
+    private JPanel panel;
+    private JLabel reaction;
 
 
     // REQUIRES: frame != null, countryList.size() > 0

@@ -13,11 +13,8 @@ import java.awt.event.WindowEvent;
 // Represents the GUI
 public class GUI {
 
-    JFrame frame;
-    JPanel panel;
-    MainApp app;
-    JButton returnButton;
-    ArrayList<String> continents;
+    private JFrame frame;
+    private MainApp app;
     public static final Color BGCOLOR = new Color(139, 210, 236);
 
 

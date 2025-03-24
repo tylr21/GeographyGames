@@ -14,23 +14,23 @@ import model.TypeCountries;
 // Represents the type countries game in the GUI
 public class TypeCountriesGUI implements ActionListener {
 
-    JFrame frame;
-    MainApp app; 
-    TypeCountries game;
+    private JFrame frame;
+    private MainApp app; 
+    private TypeCountries game;
 
-    JPanel mainPanel;
-    JPanel returnPanel;
+    private JPanel mainPanel;
+    private JPanel returnPanel;
 
-    JButton endGame;
-    JButton returnToMM;
-    JButton submitButton;
+    private JButton endGame;
+    private JButton returnToMM;
+    private JButton submitButton;
 
-    JLabel score;
-    JLabel feedbackBox;
+    private JLabel score;
+    private JLabel feedbackBox;
 
-    JTextField textBox;
+    private JTextField textBox;
 
-    JPanel panel;
+    private JPanel panel;
 
 
     // REQUIRES: frame != null, countryList.size() > 0

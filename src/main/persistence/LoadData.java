@@ -7,12 +7,12 @@ import model.Country;
 // Manages loading data
 public class LoadData {
 
-    ArrayList<Country> africa;
-    ArrayList<Country> asia;
-    ArrayList<Country> europe;
-    ArrayList<Country> northAmerica;
-    ArrayList<Country> oceania;
-    ArrayList<Country> southAmerica;
+    private ArrayList<Country> africa;
+    private ArrayList<Country> asia;
+    private ArrayList<Country> europe;
+    private ArrayList<Country> northAmerica;
+    private ArrayList<Country> oceania;
+    private ArrayList<Country> southAmerica;
 
     // Modifies: App
     // EFFECTS: Initializes fields and calls manageChoice with choice

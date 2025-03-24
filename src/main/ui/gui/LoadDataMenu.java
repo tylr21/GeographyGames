@@ -10,18 +10,16 @@ import model.MainApp;
 // Represents the load data menu in the GUI
 public class LoadDataMenu implements ActionListener {
     
-    JFrame frame;
-    MainApp app;
-    JPanel mainPanel;
-    JLabel feedback;
-    JButton added;
-    JButton removed;
-    JButton all;
+    private MainApp app;
+    private JPanel mainPanel;
+    private JLabel feedback;
+    private JButton added;
+    private JButton removed;
+    private JButton all;
 
 
     // EFFECTS: Creates GUI menu for loading data 
     public LoadDataMenu(JFrame frame, MainApp app) {
-        this.frame = frame;
         this.app = app; 
         frame.getContentPane().removeAll();
         frame.setBackground(GUI.BGCOLOR);

@@ -14,18 +14,17 @@ import model.MainApp;
 // Represents the game selector menu in the GUI
 public class GameSelector {
     
-    JFrame frame;
-    MainApp app; 
-    ArrayList<Country> countryList;
+    private JFrame frame;
+    private MainApp app; 
+    private ArrayList<Country> countryList;
 
-    JPanel buttons;
-    JButton population;
-    JButton size;
-    JButton type;
-    JButton guess;
+    private JButton population;
+    private JButton size;
+    private JButton type;
+    private JButton guess;
     
-    JPanel mainPanel;
-    JPanel returnPanel;
+    private JPanel mainPanel;
+    private JPanel returnPanel;
 
 
     // REQUIRES: frame != null, countryList.size() > 0
@@ -71,7 +70,7 @@ public class GameSelector {
     // MODIFIES: this
     // EFFECTS: Initializes buttons and handles behavior when pressed
     public void setUpButtons() {
-        buttons = new JPanel(new GridLayout(0, 1));
+        new JPanel(new GridLayout(0, 1));
         population = new JButton("Higher/Lower: Population");
         size = new JButton("Higher/Lower: Size");
         type = new JButton("Type Countries");

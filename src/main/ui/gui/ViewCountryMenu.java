@@ -9,10 +9,8 @@ import model.MainApp;
 // Represents the view country menu in the GUI
 public class ViewCountryMenu {
  
-    JFrame frame;
-    MainApp app;
-
-    JScrollPane scrollPane;
+    private MainApp app;
+    private JScrollPane scrollPane;
 
     // REQUIRES: frame != null
     // EFFECTS: Creates GUI for viewing country menu
@@ -20,7 +18,6 @@ public class ViewCountryMenu {
 
         this.app = app;
 
-        this.frame = frame;
         frame.getContentPane().removeAll();
 
         JPanel panel = new JPanel(new BorderLayout());

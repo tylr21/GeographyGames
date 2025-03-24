@@ -16,24 +16,22 @@ import model.MainApp;
 // Represents the add country menu in the GUI
 public class AddCountryMenu implements ActionListener {
 
-    JFrame frame;
-    MainApp app;
+    private MainApp app;
 
-    JPanel infoPanel;
-    JPanel submitPanel;
+    private JPanel infoPanel;
+    private JPanel submitPanel;
 
-    JLabel feedback;
-    JTextField name;
-    JTextField code;
-    JComboBox<String> continentBox;
-    JTextField population;
-    JTextField size;
-    JButton submit;
+    private JLabel feedback;
+    private JTextField name;
+    private JTextField code;
+    private JComboBox<String> continentBox;
+    private JTextField population;
+    private JTextField size;
+    private JButton submit;
 
     // REQUIRES: frame != null
     // EFFECTS: Creates GUI for adding countries
     public AddCountryMenu(JFrame frame, MainApp app) {
-        this.frame = frame;
         this.app = app;
 
         frame.getContentPane().removeAll();

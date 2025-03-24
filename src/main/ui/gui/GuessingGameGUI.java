@@ -13,29 +13,29 @@ import model.MainApp;
 // Represents the guessing game in the GUI
 public class GuessingGameGUI implements ActionListener {
     
-    JFrame frame;
-    MainApp app;
-    GuessCountry game;
+    private JFrame frame;
+    private MainApp app;
+    private GuessCountry game;
 
-    JPanel mainPanel;
+    private JPanel mainPanel;
 
-    JPanel returnPanel;
-    JButton endGame;
-    JButton returnToMM;
+    private JPanel returnPanel;
+    private JButton endGame;
+    private JButton returnToMM;
 
-    JButton skipButton;
-    JButton submitButton;
+    private JButton skipButton;
+    private JButton submitButton;
 
-    JLabel continent;
-    JLabel population;
-    JLabel size;
+    private JLabel continent;
+    private JLabel population;
+    private JLabel size;
 
-    JLabel feedbackLabel; 
+    private JLabel feedbackLabel; 
 
-    JTextField textBox;
-    JLabel score;
-    JLabel skips;
-    JLabel mistakes;
+    private JTextField textBox;
+    private JLabel score;
+    private JLabel skips;
+    private JLabel mistakes;
 
 
     // REQUIRES: frame != null, countryList.size() > 0

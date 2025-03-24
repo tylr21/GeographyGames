@@ -7,16 +7,16 @@ import model.MainApp;
 // Represents the main menu in the GUI
 public class MainMenu {
     
-    JFrame frame;
-    JPanel panel;
+    private JFrame frame;
+    private JPanel panel;
 
-    JButton gameButton;
-    JButton addCountry;
-    JButton removeCountry;
-    JButton viewCountries;
-    JButton saveData;
-    JButton loadData;
-    JButton exit;
+    private JButton gameButton;
+    private JButton addCountry;
+    private JButton removeCountry;
+    private JButton viewCountries;
+    private JButton saveData;
+    private JButton loadData;
+    private JButton exit;
 
     MainApp app;
 

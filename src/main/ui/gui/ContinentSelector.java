@@ -14,15 +14,15 @@ import model.MainApp;
 // Represents the continent selection menu in the GUI
 public class ContinentSelector implements ActionListener {
 
-    JFrame frame;
+    private JFrame frame;
 
-    JCheckBox all;
-    JCheckBox na;
-    JCheckBox sa;
-    JCheckBox eu;
-    JCheckBox af;
-    JCheckBox as;
-    JCheckBox oc;
+    private JCheckBox all;
+    private JCheckBox na;
+    private JCheckBox sa;
+    private JCheckBox eu;
+    private JCheckBox af;
+    private JCheckBox as;
+    private JCheckBox oc;
 
     JButton next;
     Font font;

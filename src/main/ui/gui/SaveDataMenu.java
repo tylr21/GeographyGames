@@ -14,20 +14,18 @@ import model.MainApp;
 // Represents the save data menu in the GUI
 public class SaveDataMenu implements ActionListener {
     
-    JFrame frame;
-    MainApp app;
-    JPanel mainPanel;
-    JButton added;
-    JButton removed;
-    JButton all;
-    JLabel feedback;
+    private MainApp app;
+    private JPanel mainPanel;
+    private JButton added;
+    private JButton removed;
+    private JButton all;
+    private JLabel feedback;
 
 
     // REQUIRES: frame != null
     // MODIFIES: addedCountries.json, removedCountries.json
     // EFFECTS: Creates menu GUI for saving data
     public SaveDataMenu(JFrame frame, MainApp app) {
-        this.frame = frame;
         this.app = app; 
 
         frame.getContentPane().removeAll();

@@ -73,7 +73,6 @@ public class TypeCountries extends Game {
         return -1; // No country found
     }
     
-    // TODO: test
     // EFFECTS: Returns ArrayList of country names that have not been typed
     public ArrayList<String> getMissedCountries() {
         ArrayList<String> missed = new ArrayList<String>();

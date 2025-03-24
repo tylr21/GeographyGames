@@ -13,14 +13,14 @@ import ui.TypeCountriesRunner;
 // Represents the model that correlates to the App class in the UI package
 public class MainApp {
     
-    Continent africa;
-    Continent asia;
-    Continent europe;
-    Continent northAmerica;
-    Continent oceania;
-    Continent southAmerica;
-    ArrayList<Country> addedCountries;
-    ArrayList<String> removedCountries;
+    private Continent africa;
+    private Continent asia;
+    private Continent europe;
+    private Continent northAmerica;
+    private Continent oceania;
+    private Continent southAmerica;
+    private ArrayList<Country> addedCountries;
+    private ArrayList<String> removedCountries;
 
 
     public MainApp() {
