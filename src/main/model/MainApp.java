@@ -232,6 +232,8 @@ public class MainApp {
         } else { // South america
             southAmerica.addCountry(country);
         }
+
+        EventLog.getInstance().logEvent(new Event("Added new country: " + country.getName()));
     }
 
     // MODIFIES: this, Continent
@@ -252,6 +254,8 @@ public class MainApp {
         } else { // South america
             southAmerica.removeCountry(country);
         }
+
+        EventLog.getInstance().logEvent(new Event("Removed Country: " + country.getName()));
     }
 
     // MODIFIES: this, Continent
