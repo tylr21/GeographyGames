@@ -1,7 +1,6 @@
 package ui.gui;
 
 import java.awt.*;
-import java.util.ArrayList;
 import javax.swing.*;
 
 import model.EventLog;
@@ -97,7 +96,7 @@ public class GUI {
     }
 
     // EFFECTS: Prints logged events to terminal
-    public void printLog() {
+    public static void printLog() {
         System.out.println("------END LOG------\n");
         for (Event e : EventLog.getInstance()) {
             System.out.println(e.toString());

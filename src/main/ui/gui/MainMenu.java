@@ -74,6 +74,13 @@ public class MainMenu {
         viewCountries.addActionListener(e -> new ViewCountryMenu(frame, app));
         saveData.addActionListener(e -> new SaveDataMenu(frame, app));
         loadData.addActionListener(e -> new LoadDataMenu(frame, app));
-        exit.addActionListener(e -> System.exit(0));
+        exit.addActionListener(e -> exitGame());
+    }
+
+
+    // EFFECTS: Prints log and exits program
+    public void exitGame() {
+        GUI.printLog();
+        System.exit(0);
     }
 }
