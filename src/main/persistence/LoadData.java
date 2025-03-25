@@ -3,6 +3,8 @@ package persistence;
 import java.util.ArrayList;
 
 import model.Country;
+import model.Event;
+import model.EventLog;
 
 // Manages loading data
 public class LoadData {
@@ -68,6 +70,8 @@ public class LoadData {
                 southAmerica.add(c);
             }
         }
+
+        EventLog.getInstance().logEvent(new Event("Loaded " + allAdded.size() + " added countries."));
     }
 
     // MODIFIES: App
@@ -94,6 +98,8 @@ public class LoadData {
                 }
             }
         }
+
+        EventLog.getInstance().logEvent(new Event("Loaded " + allRemoved.size() + " removed countries."));
     }
 
     // EFFECTS: Returns country object with the same name as countryName
