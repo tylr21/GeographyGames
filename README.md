@@ -47,3 +47,31 @@ In 10th grade, I was given a homework assignment in my history class to memorize
 - You can locate my visual component by completing a game. It will display various images depending on how well you score in the game.
 - You can save the state of my application by clicking on the "Save Data" button in the main menu.
 - You can reload the state of my application by clicking on the "Load Data" button in the Main Menu
+
+# Phase 4: Task 2
+
+------END LOG------
+
+Mon Mar 24 17:40:15 PDT 2025
+Loaded 1 added countries.
+
+Mon Mar 24 17:40:15 PDT 2025
+Loaded 2 removed countries.
+
+Mon Mar 24 17:40:24 PDT 2025
+Removed Country: Serbia
+
+Mon Mar 24 17:40:25 PDT 2025
+Removed Country: Turkey
+
+Mon Mar 24 17:40:45 PDT 2025
+Added new country: Kosovo
+
+Mon Mar 24 17:41:00 PDT 2025
+Saved 1 added countries.
+
+Mon Mar 24 17:41:05 PDT 2025
+Removed Country: Germany
+
+Mon Mar 24 17:41:10 PDT 2025
+Saved 3 removed countries.
