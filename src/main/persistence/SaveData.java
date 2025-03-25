@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import model.Country;
+import model.Event;
+import model.EventLog;
 
 // Manages saving user data
 public class SaveData {
@@ -38,11 +40,15 @@ public class SaveData {
     public void manageChoice(String c) throws IOException {
         if (c.equals("a")) {
             saveAdded();
+            EventLog.getInstance().logEvent(new Event("Saved " + addedCountries.size() + " added countries."));
         } else if (c.equals("r")) {
             saveRemoved();
+            EventLog.getInstance().logEvent(new Event("Saved " + removedCountries.size() + " removed countries."));
         } else {
             saveAdded();
             saveRemoved();
+            EventLog.getInstance().logEvent(new Event("Saved " + addedCountries.size() + " added countries and "
+                                                      + removedCountries.size() + " removed countries."));
         }
     }
 
