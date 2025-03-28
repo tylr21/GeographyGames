@@ -5,8 +5,8 @@
     ],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "c:\\Users\\tykin\\Downloads\\json-20250107.jar",
-        "c:\\Users\\tykin\\CPSC 210\\Project\\lib\\junit-platform-console-standalone-1.10.2.jar"
+        "lib\\json-20250107.jar",
+        "lib\\junit-platform-console-standalone-1.10.2.jar"
     ],
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
     "java.checkstyle.version": "10.2"
